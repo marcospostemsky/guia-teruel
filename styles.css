@@ -99,3 +99,4 @@ a { color: inherit; }
 .camera .close { position: absolute; top: calc(env(safe-area-inset-top) + 10px); right: 12px; background: #000a; color: #fff; border-color: #fff6; }
 @media (max-width: 819px) { #zoomin, #zoomout { display: none; } }
 .nearby { position: absolute; left: 10px; right: 10px; bottom: calc(var(--sheet) + 86px); z-index: 3; background: #6b3fc0; border-color: #fff; color: #fff; font-weight: 600; box-shadow: 0 4px 18px #0004; }
+select[data-lang] { font: inherit; min-height: 40px; margin-left: auto; border-radius: 10px; }

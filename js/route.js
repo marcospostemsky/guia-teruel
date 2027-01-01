@@ -100,14 +100,15 @@ export function route(graph, from, to) {
   return { points, names, length };
 }
 
-function turnWord(delta) {
-  const a = Math.abs(delta);
-  if (a < 35) return 'Seguí';
-  const side = delta > 0 ? 'a la derecha' : 'a la izquierda';
-  if (a < 60) return `Doblá levemente ${side}`;
-  if (a > 150) return 'Pegá la vuelta';
-  return `Doblá ${side}`;
+function turnWord(delta, lang) {
+  const a = Math.abs(delta), en = lang === 'en';
+  if (a < 35) return en ? 'Continue' : 'Seguí';
+  if (a > 150) return en ? 'Turn around' : 'Pegá la vuelta';
+  if (en) return `${a < 60 ? 'Bear' : 'Turn'} ${delta > 0 ? 'right' : 'left'}`;
+  return `Doblá ${a < 60 ? 'levemente ' : ''}${delta > 0 ? 'a la derecha' : 'a la izquierda'}`;
 }
+
+const DIRS_EN = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
 
 const MIN_STEP = 18; // metros: tramos más cortos no merecen una indicación propia
 
@@ -132,7 +133,7 @@ const turn = (a, b) => ((outBearing(b) - inBearing(a) + 540) % 360) - 180;
 const join = (a, b) => ({ name: a.length >= b.length ? a.name || b.name : b.name || a.name, pts: [...a.pts, ...b.pts.slice(1)], length: a.length + b.length });
 
 /** Indicaciones giro a giro. Cada paso: { at: [lat, lon], text, length }. */
-export function directions(path, names) {
+export function directions(path, names, lang = 'es') {
   // 1) Un tramo por cada cambio de calle o esquina marcada.
   let steps = [];
   for (let i = 0; i + 1 < path.points.length; i++) {
@@ -158,8 +159,10 @@ export function directions(path, names) {
     if (Math.abs(turn(a, b)) < 35 && (!b.name || !a.name || a.name === b.name)) steps.splice(i - 1, 2, join(a, b));
   }
   return steps.map((s, i) => {
-    const where = s.name ? ` por ${s.name}` : '';
-    const text = i === 0 ? `Salí hacia ${dirName(outBearing(s))}${where}` : `${turnWord(turn(steps[i - 1], s))}${where}`;
+    const en = lang === 'en';
+    const where = s.name ? ` ${en ? 'on' : 'por'} ${s.name}` : '';
+    const start = en ? `Head ${DIRS_EN[Math.round(outBearing(s) / 45) % 8]}` : `Salí hacia ${dirName(outBearing(s))}`;
+    const text = i === 0 ? `${start}${where}` : `${turnWord(turn(steps[i - 1], s), lang)}${where}`;
     return { at: s.pts[0], text, length: s.length };
   });
 }

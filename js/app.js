@@ -20,6 +20,7 @@ let saved = read(key(), {});
 const S = {
   day: saved.day || 0, idx: saved.idx || 0, done: saved.done || {},
   autoVoice: saved.autoVoice ?? true, turnVoice: saved.turnVoice ?? true,
+  autoCurio: read('guia-curiosidades', true), lang: read('guia-idioma', 'es'),
   tab: 'story', open: true, me: null, accuracy: 0, walking: false, sim: null,
   dest: null, curio: null, path: null, steps: [], stepIdx: 0, arrived: null
 };
@@ -33,6 +34,9 @@ let trips = [], trip, curios = [], camera, data, graph, map, watch = null, wake 
 const cache = new Map();
 const stops = () => trip.days[S.day].stops;
 const stop = () => stops()[S.idx];
+/* Nombre, relato y curiosidad en el idioma elegido. */
+const tr = (item, field) => (S.lang === 'en' && item.en?.[field]) || item[field];
+const say = (es, en) => S.lang === 'en' ? en : es;
 const target = () => S.dest || stop();
 const pos = t => [t.lat, t.lon];
 
@@ -69,7 +73,7 @@ function origin() {
 function reroute() {
   const from = origin();
   S.path = from && graph ? route(graph, from, pos(target())) : null;
-  S.steps = S.path ? directions(S.path, data.names) : [];
+  S.steps = S.path ? directions(S.path, data.names, S.lang) : [];
   S.stepIdx = 0;
   syncMap();
 }
@@ -110,7 +114,7 @@ function arrive(i) {
   syncMap();
   render();
   $('content').scrollTop = 0;
-  if (S.autoVoice) voice.say(`Llegaste a ${s.name}. ${s.story}`, { interrupt: true });
+  if (S.autoVoice) voice.say(`${say('Llegaste a', 'You have arrived at')} ${tr(s, 'name')}. ${tr(s, 'story')}`, { interrupt: true });
 }
 
 function onPosition(p, accuracy, { simulated = false } = {}) {
@@ -124,7 +128,6 @@ function onPosition(p, accuracy, { simulated = false } = {}) {
     return;
   }
   status('');
-  if (accuracy <= 40) nearbyCurio(p);
   if (accuracy <= 60) {
     // Llegada: primero la parada elegida, después cualquier otra sin visitar.
     // En la simulación solo cuenta la parada elegida.
@@ -135,7 +138,7 @@ function onPosition(p, accuracy, { simulated = false } = {}) {
     });
     if (hit !== undefined && !(S.dest && hit === S.idx)) return arrive(hit);
     if (S.dest && away <= 25) {
-      voice.say(`Llegaste a ${S.dest.name}.`);
+      voice.say(`${say('Llegaste a', 'You have arrived at')} ${tr(S.dest, 'name')}.`);
       status(`Llegaste a ${S.dest.name}.`);
       S.dest = null;
       S.arrived = S.done[stop().id] ? stop().id : null;
@@ -147,19 +150,28 @@ function onPosition(p, accuracy, { simulated = false } = {}) {
     }
   }
   if (S.arrived !== target().id) follow(p);
+  // Después de la llegada y de los giros, que tienen prioridad.
+  if (accuracy <= 40) nearbyCurio(p);
   syncMap();
   renderLive();
 }
 
-/* Avisa una vez por curiosidad cuando pasás cerca. */
+/* Al pasar cerca elige la curiosidad más próxima sin contar, la muestra y la lee. */
 function nearbyCurio(p) {
-  const c = curios.find(c => !heard.has(c.name) && dist(p, pos(c)) < 30);
-  if (!c) return;
+  const c = curios.filter(c => !heard.has(c.name) && dist(p, pos(c)) < 35)
+    .sort((a, b) => dist(p, pos(a)) - dist(p, pos(b)))[0];
+  // Si todavía está hablando, se vuelve a intentar en la próxima posición.
+  if (!c || voice.speaking()) return;
   heard.add(c.name);
   S.near = c;
-  $('nearby').textContent = `? Curiosidad cerca: ${c.name}`;
-  $('nearby').hidden = false;
-  if (S.autoVoice && !voice.speaking()) voice.say(`Curiosidad cerca: ${c.name}.`);
+  if (!S.autoCurio) {
+    $('nearby').textContent = `? Curiosidad cerca: ${tr(c, 'name')}`;
+    $('nearby').hidden = false;
+    return;
+  }
+  $('nearby').hidden = true;
+  showCurio(c);
+  voice.say(`${tr(c, 'name')}. ${tr(c, 'text')}`);
 }
 
 function follow(p) {
@@ -180,10 +192,10 @@ function follow(p) {
   const d = dist(p, next.at);
   if (d < 20) {
     S.stepIdx++;
-    if (S.turnVoice) voice.say(next.text);
+    if (S.turnVoice) voice.urgent(next.text);
   } else if (d < 55 && d > 35 && !next.warned) {
     next.warned = true;
-    if (S.turnVoice) voice.say(`En ${Math.round(d / 10) * 10} metros, ${next.text[0].toLowerCase()}${next.text.slice(1)}`);
+    if (S.turnVoice) voice.urgent(`${say('En', 'In')} ${Math.round(d / 10) * 10} ${say('metros', 'metres')}, ${next.text[0].toLowerCase()}${next.text.slice(1)}`);
   }
 }
 
@@ -319,7 +331,7 @@ function showCurio(c) {
 
 function curioView() {
   const c = S.curio;
-  return `<p class="arrived curio">Curiosidad</p><h2>${esc(c.name)}</h2><p class="story">${esc(c.text)}</p>
+  return `<p class="arrived curio">Curiosidad</p><h2>${esc(tr(c, 'name'))}</h2><p class="story">${esc(tr(c, 'text'))}</p>
     <div class="row"><button data-act="curio-speak">▶︎ Escuchar</button><button data-act="curio-go">Llevame</button></div>
     <p class="meta"><a href="${esc(encodeURI(c.url))}" target="_blank" rel="noopener">Fuente: Wikipedia</a></p>`;
 }
@@ -354,9 +366,9 @@ function goNext() {
 function storyView() {
   const s = stop();
   return `${S.arrived === s.id ? `<p class="arrived">Llegaste</p>` : ''}
-    <h2>${esc(s.name)}</h2>
+    <h2>${esc(tr(s, 'name'))}</h2>
     <p class="meta">Parada ${S.idx + 1} de ${stops().length} · ${esc(s.meta)}</p>
-    <p class="story">${esc(s.story)}</p>
+    <p class="story">${esc(tr(s, 'story'))}</p>
     <div class="row">
       <button data-act="speak">▶︎ Escuchar</button>
       <button data-act="hush">■ Callar</button>
@@ -402,6 +414,8 @@ function moreView() {
   const maps = trip.days.map((d, i) => `<li><span>Mapa del ${esc(d.title)}</span><b id="saved${i}">Revisando…</b></li>`).join('');
   return `<h2>Ajustes</h2>
     <label><input type="checkbox" data-set="autoVoice" ${S.autoVoice ? 'checked' : ''}> Leer el relato al llegar</label>
+    <label><input type="checkbox" data-set="autoCurio" ${S.autoCurio ? 'checked' : ''}> Contar las curiosidades al pasar</label>
+    <label>Idioma de la voz y los relatos <select data-lang><option value="es" ${S.lang === 'es' ? 'selected' : ''}>Español</option><option value="en" ${S.lang === 'en' ? 'selected' : ''}>English</option></select></label>
     <label><input type="checkbox" data-set="turnVoice" ${S.turnVoice ? 'checked' : ''}> Avisar los giros en voz alta</label>
     <h3>Sin conexión</h3><ul class="saved">${maps}</ul>
     <div class="row"><button data-act="save-maps">Guardar de nuevo</button></div>
@@ -517,11 +531,11 @@ document.addEventListener('click', e => {
     S.open = false;
     return render();
   }
-  if (act === 'curio-speak') { voice.unlock(); voice.say(`${S.curio.name}. ${S.curio.text}`, { interrupt: true }); }
+  if (act === 'curio-speak') { voice.unlock(); voice.say(`${tr(S.curio, 'name')}. ${tr(S.curio, 'text')}`, { interrupt: true }); }
   if (act === 'curio-go') goTo(S.curio);
   if (b.id === 'zoomin') return map.zoom(1.4);
   if (b.id === 'zoomout') return map.zoom(1 / 1.4);
-  if (act === 'speak') { voice.unlock(); voice.say(`${stop().name}. ${stop().story}`, { interrupt: true }); if (!voice.available) status('Este navegador no tiene voz.'); }
+  if (act === 'speak') { voice.unlock(); voice.say(`${tr(stop(), 'name')}. ${tr(stop(), 'story')}`, { interrupt: true }); if (!voice.available) status('Este navegador no tiene voz.'); }
   if (act === 'hush') voice.stop();
   if (act === 'next') { stopSim(); goNext(); }
   if (act === 'food') goTo(data.food[+b.dataset.i]);
@@ -532,7 +546,15 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const key = e.target.dataset.set;
-  if (key) { S[key] = e.target.checked; save(); }
+  if (key) { S[key] = e.target.checked; save(); write('guia-curiosidades', S.autoCurio); }
+  if (e.target.dataset.lang !== undefined) {
+    S.lang = e.target.value;
+    write('guia-idioma', S.lang);
+    voice.stop();
+    voice.setLang(S.lang);
+    reroute();
+    render();
+  }
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.walking) keepAwake(); });
 addEventListener('online', () => saveMaps());
@@ -564,6 +586,7 @@ async function loadTrip(id) {
 
 async function init() {
   trips = await (await fetch('data/trips.json')).json();
+  voice.setLang(S.lang);
   $('trip').innerHTML = trips.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('');
   $('trip').addEventListener('change', e => loadTrip(e.target.value).catch(err => status(err.message)));
   map = new StreetMap($('map'), {
