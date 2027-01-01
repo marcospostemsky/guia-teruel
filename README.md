@@ -19,3 +19,5 @@ https://marcospostemsky.github.io/guia-teruel/ sirve la rama `gh-pages`, que es 
 
     git push origin main
     git subtree push --prefix web origin gh-pages
+
+La capa de toda la ciudad (`web/data/<viaje>/city.json`) se genera aparte con `python3 tools/city.py`.

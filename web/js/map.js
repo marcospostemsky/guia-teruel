@@ -19,7 +19,7 @@ export class StreetMap {
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { this.base = null; this.draw(); });
   }
 
-  setData(data) {
+  setData(data, city) {
     this.data = data;
     this.base = null;
     const [s, w, n, e] = data.box;
@@ -32,13 +32,16 @@ export class StreetMap {
       pts.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
       return pts;
     };
+    // La base de la ciudad va debajo del detalle del día: fuera del recorrido también hay calles.
+    const layers = [city, data].filter(Boolean);
+    const all = key => layers.flatMap(l => l[key] || []);
     this.geo = {
-      water: (data.water || []).map(shape => shape.map(r => box(line(r)))),
-      canals: (data.canals || []).map(l => box(line(l))),
-      streets: data.streets.map(([kind, name, pts]) => ({ kind, name: data.names[name], pts: box(line(pts)) })),
+      water: all('water').map(shape => shape.map(r => box(line(r)))),
+      canals: all('canals').map(l => box(line(l))),
+      streets: layers.flatMap(l => l.streets.map(([kind, name, pts]) => ({ kind, name: l.names[name], pts: box(line(pts)) }))),
       buildings: data.buildings.map(l => box(line(l))),
-      parks: data.parks.map(l => box(line(l))),
-      rails: data.rails.map(l => box(line(l)))
+      parks: all('parks').map(l => box(line(l))),
+      rails: all('rails').map(l => box(line(l)))
     };
   }
 
@@ -103,7 +106,7 @@ export class StreetMap {
   }
 
   zoom(factor, px = this.w / 2, py = this.cy()) {
-    const s = Math.min(6, Math.max(0.35, this.view.s * factor));
+    const s = Math.min(6, Math.max(0.15, this.view.s * factor));
     const dx = px - this.w / 2, dy = py - this.cy();
     const before = this.unrotate(dx, dy);
     this.view.s = s;
@@ -240,6 +243,7 @@ export class StreetMap {
       ctx.strokeStyle = color;
       for (const kind of kinds) {
         if (s <= 0.9 && (kind === 'path' || kind === 'steps')) continue;
+        if (s < 0.45 && kind === 'street') continue;
         ctx.lineWidth = Math.max(1, width[kind] * s * 0.8 + extra);
         ctx.setLineDash(kind === 'steps' ? [3, 4] : []);
         ctx.beginPath();
@@ -255,7 +259,7 @@ export class StreetMap {
     ctx.lineWidth = 2;
     ctx.setLineDash([8, 5]);
     ctx.beginPath();
-    for (const r of this.geo.rails) this.trace(r);
+    for (const r of this.geo.rails) if (this.visible(r)) this.trace(r);
     ctx.stroke();
     ctx.setLineDash([]);
     if (s > 1.1) this.labels(v('--label'), v('--road'));
@@ -279,12 +283,12 @@ export class StreetMap {
     ctx.restore();
 
     ctx.lineJoin = ctx.lineCap = 'round';
-    this.drawRoute(v('--route'));
+    this.drawRoute(v('--accent'));
     this.drawFood(v);
     this.drawCurios(v);
     this.drawStops(v);
     this.drawMe();
-    this.drawScale(v('--ink'));
+    this.drawScale(v('--label'), v('--map'));
   }
 
   labels(color, halo) {
@@ -364,7 +368,7 @@ export class StreetMap {
       if (this.view.s < 1.2 && !f.pick && !isPicked) continue;
       const [sx, sy] = this.screen(this.world([f.lat, f.lon]));
       if (sx < -10 || sx > this.w + 10 || sy < -10 || sy > this.h + 10) continue;
-      const [x, y] = this.dot([f.lat, f.lon], isPicked ? 10 : f.pick ? 7 : 4, v('--brick'));
+      const [x, y] = this.dot([f.lat, f.lon], isPicked ? 10 : f.pick ? 6 : 3.5, v(isPicked ? '--accent' : '--food'));
       if (isPicked || (f.pick && this.view.s > 1.4)) this.text(f.name, x + 12, y, v('--ink'), v('--map'), 'left', 500);
     }
   }
@@ -390,12 +394,12 @@ export class StreetMap {
     this.curioSpots = shown;
     // La elegida va última, encima de todas.
     shown.sort((a, b) => a.picked - b.picked);
-    const radius = this.view.s < 0.8 ? 8 : 11;
+    const radius = this.view.s < 0.8 ? 7 : 10;
     for (const { x, y, picked } of shown) {
       const r = picked ? 15 : radius;
       ctx.beginPath();
-      ctx.arc(x, y, r + 2, 0, 7);
-      ctx.fillStyle = picked ? v('--tile') : '#fff';
+      ctx.arc(x, y, r + (picked ? 3 : 1), 0, 7);
+      ctx.fillStyle = picked ? v('--accent') : 'rgba(0,0,0,.28)';
       ctx.fill();
       ctx.beginPath();
       ctx.arc(x, y, r, 0, 7);
@@ -408,7 +412,7 @@ export class StreetMap {
       ctx.quadraticCurveTo(x + b, y + b, x, y + a);
       ctx.quadraticCurveTo(x - b, y + b, x - a, y);
       ctx.quadraticCurveTo(x - b, y - b, x, y - a);
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = v('--curio-mark');
       ctx.fill();
     }
     const taken = [
@@ -427,15 +431,15 @@ export class StreetMap {
       const box = [left, y - 9, left + width, y + 9];
       if (!picked && taken.some(t => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
       taken.push(box);
-      this.text(name, left, y, v('--curio-ink'), v('--map'));
+      this.text(name, left, y, v('--ink'), v('--map'));
     }
   }
 
   drawStops(v) {
     this.state.stops.forEach((s, i) => {
       const current = i === this.state.current;
-      if (current) this.dot([s.lat, s.lon], 23, 'rgba(242,183,5,.35)', 'rgba(242,183,5,.8)');
-      const [x, y] = this.dot([s.lat, s.lon], 14, v(this.state.done[s.id] ? '--brick' : '--green'));
+      if (current) this.dot([s.lat, s.lon], 23, v('--accent-soft'), v('--accent'));
+      const [x, y] = this.dot([s.lat, s.lon], 14, v(this.state.done[s.id] ? '--done' : '--accent'));
       this.ctx.font = '700 13px -apple-system, system-ui, sans-serif';
       this.ctx.textAlign = 'center';
       this.ctx.textBaseline = 'middle';
@@ -468,16 +472,16 @@ export class StreetMap {
     this.dot(me, 8, '#2f7bf6');
   }
 
-  drawScale(color) {
-    const ctx = this.ctx, meters = this.view.s > 2 ? 50 : this.view.s > 0.8 ? 100 : 200;
+  drawScale(color, halo) {
+    const ctx = this.ctx, meters = this.view.s >= 2 ? 50 : this.view.s > 0.8 ? 100 : 200;
     const y = Math.max(40, this.h - this.insetBottom - 14), px = meters * this.view.s;
     ctx.strokeStyle = color;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(12, y);
     ctx.lineTo(12 + px, y);
     ctx.stroke();
-    this.text(`${meters} m · © OpenStreetMap`, 12, y - 10, color, 'rgba(127,127,127,.15)', 'left', 500);
+    this.text(`${meters} m · © OpenStreetMap`, 12, y - 10, color, halo, 'left', 500);
   }
 }
 

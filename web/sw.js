@@ -1,7 +1,7 @@
 // Subí VERSION cada vez que cambie un archivo de la app.
-const VERSION = 'guia-app-v8';
+const VERSION = 'guia-app-v9';
 const MAPS = 'guia-mapas';
-const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'data/trips.json', 'data/amsterdam/trip.json', 'data/amsterdam/curios.json',
+const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'data/trips.json', 'data/amsterdam/trip.json', 'data/amsterdam/curios.json', 'data/amsterdam/city.json', 'data/teruel/city.json',
   'data/teruel/trip.json', 'data/teruel/curios.json',
   'js/app.js', 'js/geo.js', 'js/route.js', 'js/map.js', 'js/voice.js', 'js/compass.js', 'js/camera.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
