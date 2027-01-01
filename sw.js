@@ -1,5 +1,5 @@
 // Subí VERSION cada vez que cambie un archivo de la app.
-const VERSION = 'guia-app-v7';
+const VERSION = 'guia-app-v8';
 const MAPS = 'guia-mapas';
 const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'data/trips.json', 'data/amsterdam/trip.json', 'data/amsterdam/curios.json',
   'data/teruel/trip.json', 'data/teruel/curios.json',
@@ -12,10 +12,18 @@ self.addEventListener('install', e => {
     .then(() => self.skipWaiting()));
 });
 
+// Las versiones hasta la v6 no avisan que hay una nueva: se las recarga desde acá.
+const SILENT = ['guia-app-v1', 'guia-app-v2', 'guia-app-v3', 'guia-app-v4', 'guia-app-v5', 'guia-app-v6'];
+
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('guia-') && k !== VERSION && k !== MAPS).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith('guia-') && k !== VERSION && k !== MAPS).map(k => caches.delete(k)));
+    await self.clients.claim();
+    if (!keys.some(k => SILENT.includes(k))) return;
+    // Sin await: la recarga espera a que termine la activación.
+    for (const client of await self.clients.matchAll({ type: 'window' })) client.navigate(client.url).catch(() => {});
+  })());
 });
 
 self.addEventListener('fetch', e => {
