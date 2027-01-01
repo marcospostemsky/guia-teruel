@@ -1,0 +1,163 @@
+{
+ "title": "Ámsterdam en 2 días",
+ "city": "Ámsterdam",
+ "curated": {},
+ "days": [
+  {
+   "title": "Día 1",
+   "sub": "Del tren al mercado de flores",
+   "map": "data/amsterdam/day1.json",
+   "stops": [
+    {
+     "id": "centraal",
+     "name": "Estación Central",
+     "short": "Central",
+     "lat": 52.378,
+     "lon": 4.8998,
+     "radius": 60,
+     "meta": "Pierre Cuypers · 1889",
+     "story": "Empezás en la estación más grande de Ámsterdam, por la que pasan unas 192.000 personas por día. La diseñó el arquitecto Pierre Cuypers, el mismo del Rijksmuseum, que vas a ver mañana, y abrió en 1889. Mirá la fachada, que mezcla el gótico con el renacimiento. Antes de arrancar, un consejo: las franjas para bicicletas no son vereda, y las bicis pasan rápido."
+    },
+    {
+     "id": "oudekerk",
+     "name": "Oude Kerk",
+     "short": "Oude Kerk",
+     "lat": 52.3742,
+     "lon": 4.89775,
+     "radius": 45,
+     "meta": "Consagrada en 1306 · el edificio más antiguo",
+     "story": "La Iglesia Vieja es la construcción más antigua de la ciudad. Empezó como una capilla de madera hacia 1213 y la iglesia de piedra se consagró en 1306. Nació católica y desde 1578 es protestante. Rembrandt venía seguido, y en ella bautizaron a sus hijos. Está en pleno Barrio Rojo: no saques fotos a las personas que trabajan en las vidrieras."
+    },
+    {
+     "id": "dam",
+     "name": "Plaza Dam y Palacio Real",
+     "short": "Dam",
+     "lat": 52.37305,
+     "lon": 4.8924,
+     "radius": 60,
+     "meta": "Terminado en 1656 como ayuntamiento",
+     "story": "Estás en el centro histórico. El gran edificio de piedra no nació como palacio: se construyó como ayuntamiento a mediados del siglo diecisiete, sobre 13.659 pilotes de madera, con Jacob van Campen como arquitecto principal. Recién pasó a ser palacio real en 1808, en tiempos de Napoleón. Al lado está la Nieuwe Kerk y enfrente el Monumento Nacional."
+    },
+    {
+     "id": "begijnhof",
+     "name": "Begijnhof",
+     "short": "Begijnhof",
+     "lat": 52.36943,
+     "lon": 4.8901,
+     "radius": 45,
+     "meta": "Patio medieval de las beguinas",
+     "story": "Este patio era la casa de las beguinas, mujeres que hacían voto de castidad pero podían irse cuando quisieran para casarse. Es el único patio interior de Ámsterdam fundado en la Edad Media. Está a nivel de la calle medieval, un metro más abajo que el resto del centro. Hay 47 casas, casi todas con fachadas de los siglos diecisiete y dieciocho. Vive gente: hablá bajo."
+    },
+    {
+     "id": "bloemenmarkt",
+     "name": "Bloemenmarkt",
+     "short": "Flores",
+     "lat": 52.36692,
+     "lon": 4.89125,
+     "radius": 45,
+     "meta": "Mercado flotante · desde 1862",
+     "story": "El mercado de flores flotante funciona desde 1862 sobre el canal Singel. Hoy vende sobre todo bulbos y recuerdos con tulipanes. Ojo antes de comprar: un relevamiento de 2019 encontró que los bulbos vendidos acá rara vez o nunca florecían."
+    }
+   ]
+  },
+  {
+   "title": "Día 2",
+   "sub": "Jordaan, Ana Frank y los museos",
+   "map": "data/amsterdam/day2.json",
+   "stops": [
+    {
+     "id": "annefrank",
+     "name": "Casa de Ana Frank",
+     "short": "Ana Frank",
+     "lat": 52.37525,
+     "lon": 4.88405,
+     "radius": 35,
+     "meta": "Prinsengracht 263 · museo desde 1960",
+     "story": "En la parte de atrás de esta casa de 1635 se escondió Ana Frank con su familia y otras cuatro personas durante la ocupación nazi. Ana no sobrevivió a la guerra. Su diario se publicó en 1947 y el museo abrió en 1960. Para entrar, revisá antes la venta de entradas en la web oficial."
+    },
+    {
+     "id": "westerkerk",
+     "name": "Westerkerk",
+     "short": "Westerkerk",
+     "lat": 52.37448,
+     "lon": 4.88402,
+     "radius": 35,
+     "meta": "1620 a 1631 · Hendrick de Keyser",
+     "story": "La Iglesia del Oeste se construyó entre 1620 y 1631 con diseño de Hendrick de Keyser, y la terminó su hijo. Fue una de las primeras iglesias pensadas desde el principio como protestante. Su torre, de 87 metros, es la más alta de las iglesias de Ámsterdam. Acá enterraron a Rembrandt en 1669, pero no se sabe el lugar exacto."
+    },
+    {
+     "id": "leidseplein",
+     "name": "Leidseplein",
+     "short": "Leidseplein",
+     "lat": 52.36399,
+     "lon": 4.88234,
+     "radius": 50,
+     "meta": "La plaza de la noche",
+     "story": "Acá terminaba el camino que venía de Leiden, y la plaza servía para dejar los carruajes. Hoy es uno de los centros de la vida nocturna, con restaurantes en las calles de alrededor. El edificio que más se destaca es el teatro Stadsschouwburg."
+    },
+    {
+     "id": "rijksmuseum",
+     "name": "Rijksmuseum",
+     "short": "Rijks",
+     "lat": 52.36025,
+     "lon": 4.8852,
+     "radius": 60,
+     "meta": "Museo nacional · edificio de 1885",
+     "story": "El museo nacional de los Países Bajos se fundó en La Haya en 1798 y se mudó a Ámsterdam en 1808. Este edificio, de Pierre Cuypers, abrió en 1885 y se reinauguró en 2013 tras diez años de obras. Adentro hay obras de Rembrandt, Vermeer y Frans Hals, entre ellas La ronda de noche."
+    },
+    {
+     "id": "vondelpark",
+     "name": "Vondelpark",
+     "short": "Vondelpark",
+     "lat": 52.3613,
+     "lon": 4.8806,
+     "radius": 60,
+     "meta": "Abierto en 1865 · 47 hectáreas",
+     "story": "Cerramos en el parque más conocido de la ciudad. Abrió en 1865 con el nombre de Parque Nuevo, diseñado por Jan David Zocher. Dos años después pusieron una estatua del poeta Joost van den Vondel y la gente empezó a llamarlo el parque de Vondel. Tiene 47 hectáreas: buen lugar para sentarse un rato."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  [
+   "Wikipedia: Estación Central",
+   "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station"
+  ],
+  [
+   "Wikipedia: Oude Kerk",
+   "https://en.wikipedia.org/wiki/Oude_Kerk,_Amsterdam"
+  ],
+  [
+   "Wikipedia: Palacio Real",
+   "https://en.wikipedia.org/wiki/Royal_Palace_of_Amsterdam"
+  ],
+  [
+   "Wikipedia: Begijnhof",
+   "https://en.wikipedia.org/wiki/Begijnhof,_Amsterdam"
+  ],
+  [
+   "Wikipedia: Bloemenmarkt",
+   "https://en.wikipedia.org/wiki/Bloemenmarkt"
+  ],
+  [
+   "Wikipedia: Casa de Ana Frank",
+   "https://en.wikipedia.org/wiki/Anne_Frank_House"
+  ],
+  [
+   "Wikipedia: Westerkerk",
+   "https://en.wikipedia.org/wiki/Westerkerk"
+  ],
+  [
+   "Wikipedia: Leidseplein",
+   "https://en.wikipedia.org/wiki/Leidseplein"
+  ],
+  [
+   "Wikipedia: Rijksmuseum",
+   "https://en.wikipedia.org/wiki/Rijksmuseum"
+  ],
+  [
+   "Wikipedia: Vondelpark",
+   "https://en.wikipedia.org/wiki/Vondelpark"
+  ]
+ ]
+}

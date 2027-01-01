@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Guía de viajes</title>
+<meta name="theme-color" content="#0e4d43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Viajes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="bar"><h1><select id="trip" aria-label="Elegir viaje"></select></h1><span id="offline" role="status">Guardando…</span></div>
+  <div id="days" class="days"></div>
+  <div id="chips" class="chips"></div>
+</header>
+<main>
+  <canvas id="map" aria-label="Mapa de calles con las paradas del día"></canvas>
+  <div id="banner" class="banner" hidden>
+    <svg id="bArrow" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 24 25l-9-6-9 6Z" fill="currentColor"/></svg>
+    <div><b id="bText"></b><small id="bSub"></small></div>
+  </div>
+  <button id="nearby" class="nearby" hidden></button>
+  <div id="status" class="status" role="status" hidden></div>
+  <div id="install" class="install" hidden>
+    <p><b>Instalala:</b> tocá <span aria-label="Compartir">el botón Compartir</span> de Safari y después <b>“Agregar a inicio”</b>.</p>
+    <button id="installClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="tools">
+    <button id="camera" aria-label="Guiarme con la cámara">📷</button>
+    <button id="compass" aria-label="Girar el mapa con la brújula">🧭</button>
+    <button id="zoomin" aria-label="Acercar">+</button>
+    <button id="zoomout" aria-label="Alejar">−</button>
+    <button id="recenter" aria-label="Centrar el mapa">◎</button>
+  </div>
+  <button id="walk" class="walk">Empezar a caminar</button>
+</main>
+<section id="sheet">
+  <nav role="tablist">
+    <button role="tab" data-tab="story">Relato</button>
+    <button role="tab" data-tab="route">Cómo llegar</button>
+    <button role="tab" data-tab="food">Comer</button>
+    <button role="tab" data-tab="more">Más</button>
+  </nav>
+  <div id="content"></div>
+</section>
+<div id="camera-view" class="camera" hidden>
+  <video playsinline muted autoplay></video>
+  <div class="marks"></div>
+  <div class="guide"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 24 25l-9-6-9 6Z" fill="currentColor"/></svg><b></b><small></small></div>
+  <button class="close" aria-label="Cerrar la cámara">✕ Cerrar</button>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

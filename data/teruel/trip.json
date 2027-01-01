@@ -1,0 +1,181 @@
+{
+ "title": "Teruel en 2 días",
+ "days": [
+  {
+   "title": "Día 1",
+   "sub": "Llegada en tren y corazón mudéjar",
+   "map": "data/teruel/day1.json",
+   "stops": [
+    {
+     "id": "escalinata",
+     "name": "Escalinata del Óvalo",
+     "short": "Escalinata",
+     "lat": 40.34127,
+     "lon": -1.10888,
+     "radius": 40,
+     "meta": "Paseo del Óvalo · 1921 · neomudéjar",
+     "story": "Si llegás en tren, esta es tu puerta de entrada. La Escalinata se construyó en 1921 en estilo neomudéjar para unir la estación con el centro de la ciudad, junto al viaducto. Fue parte del salto de la ciudad medieval a la moderna. Al subir, prestá atención a la obra dedicada a los Amantes de Teruel, la historia de amor que vas a encontrar por todos lados."
+    },
+    {
+     "id": "salvador",
+     "name": "Torre de El Salvador",
+     "short": "El Salvador",
+     "lat": 40.34201,
+     "lon": -1.10804,
+     "radius": 35,
+     "meta": "Primer cuarto del siglo XIV · se puede subir",
+     "story": "Esta es la torre mudéjar mejor conservada de Teruel y una de las pocas en las que se puede ver cómo son por dentro. Se cree que es del primer cuarto del siglo catorce e imita a la de San Martín, que vas a ver mañana. La calle pasa por debajo de ella, algo poco común. Servía de campanario, de torre de vigía y de puerta de la muralla. Adentro está el Centro de Interpretación del Mudéjar y se puede subir hasta las campanas."
+    },
+    {
+     "id": "torico",
+     "name": "Plaza del Torico",
+     "short": "El Torico",
+     "lat": 40.34282,
+     "lon": -1.10707,
+     "radius": 30,
+     "meta": "Plaza de Carlos Castel · fuente de 1855",
+     "story": "Estás en la plaza más famosa de Teruel. Su nombre oficial es Plaza de Carlos Castel, pero todos la llaman del Torico por la columna coronada con un toro pequeño, símbolo de la ciudad. La fuente actual se inauguró en 1855. Antes hubo aljibes que databan de 1375, reemplazados dos veces."
+    },
+    {
+     "id": "catedral",
+     "name": "Catedral de Santa María de Mediavilla",
+     "short": "Catedral",
+     "lat": 40.34385,
+     "lon": -1.10735,
+     "radius": 45,
+     "meta": "Desde 1171 · techumbre mudéjar del siglo XIV",
+     "story": "La obra empezó en 1171 en estilo románico. Su torre mudéjar se comenzó en 1257 y es una de las más antiguas de España: por abajo tiene un pasaje que se puede cruzar caminando. Adentro está la joya: una techumbre de madera del siglo catorce de unos 32 metros, pintada con oficiales, artesanos y seres fantásticos. La llaman la Capilla Sixtina del mudéjar. Un techo falso del siglo dieciocho la tapó y la protegió. Es catedral desde 1587."
+    }
+   ]
+  },
+  {
+   "title": "Día 2",
+   "sub": "Los Amantes, la torre puerta y el acueducto",
+   "map": "data/teruel/day2.json",
+   "stops": [
+    {
+     "id": "sanpedro",
+     "name": "Iglesia de San Pedro y Mausoleo de los Amantes",
+     "short": "Amantes",
+     "lat": 40.34248,
+     "lon": -1.10626,
+     "radius": 35,
+     "meta": "Torre del siglo XIII · iglesia del siglo XIV",
+     "story": "La torre de San Pedro es del siglo trece y la iglesia del catorce, con ladrillo y cerámica vidriada. Al lado está el Mausoleo de los Amantes, que cuenta la historia de Juan Martínez de Marcilla e Isabel de Segura, situada a principios del siglo trece. La visita recorre el amor en tiempos difíciles, la historia de los dos, su huella en las artes y el hallazgo de las momias."
+    },
+    {
+     "id": "sanmartin",
+     "name": "Torre de San Martín",
+     "short": "San Martín",
+     "lat": 40.34419,
+     "lon": -1.10928,
+     "radius": 35,
+     "meta": "1315 a 1316 · torre puerta",
+     "story": "Se construyó entre 1315 y 1316 y es una torre puerta: la calle pasa por su arco apuntado. Sigue el esquema de los alminares almohades, con dos torres cuadradas, una dentro de la otra, y la escalera entre ambas. En 1550 hubo que rehacer su base porque la humedad la había comido. Es Patrimonio de la Humanidad desde 1986, junto con el resto del mudéjar de Teruel."
+    },
+    {
+     "id": "arcos",
+     "name": "Acueducto Los Arcos",
+     "short": "Los Arcos",
+     "lat": 40.34581,
+     "lon": -1.10626,
+     "radius": 45,
+     "meta": "1551 a 1554 · Quinto Pierres Bedel",
+     "story": "Cerramos con una obra de ingeniería del Renacimiento. Las obras para traer agua a la ciudad empezaron en 1537, pero se abandonaron por caras. En 1551 las retomó el francés Quinto Pierres Bedel, que diseñó estos arcos, terminados en 1554. Tiene un truco: es acueducto y viaducto a la vez, y por los pilares de su segundo nivel se puede pasar."
+    }
+   ]
+  }
+ ],
+ "curated": {
+  "Yain": {
+   "addr": "Plaza de la Judería 9",
+   "lat": 40.34277,
+   "lon": -1.10546,
+   "kind": "Cocina tradicional, fuerte en bacalao",
+   "note": "€€ · bacalao 28 € (mayo 2025)"
+  },
+  "La Barrica": {
+   "addr": "Calle Abadía 5",
+   "kind": "Bar de tapas y pinchos",
+   "note": "€ · probá los pinchos dulces"
+  },
+  "Mesón Ovaló": {
+   "addr": "Paseo del Óvalo",
+   "kind": "Cocina mediterránea, menú del día",
+   "note": "Precio no publicado"
+  },
+  "Locavore": {
+   "addr": "Calle Bartolomé Esteban 10",
+   "kind": "Fusión asiática y tradicional",
+   "note": "Taco de ternasco 17 € (mayo 2025)"
+  },
+  "Horno Sanz": {
+   "addr": "Calle Ramón y Cajal 4",
+   "kind": "Pastelería: la trenza mudéjar",
+   "note": "Para el postre"
+  }
+ },
+ "sources": [
+  [
+   "Wikipedia: torre de El Salvador",
+   "https://en.wikipedia.org/wiki/Tower_of_the_church_of_San_Salvador"
+  ],
+  [
+   "Wikipedia: catedral de Teruel",
+   "https://en.wikipedia.org/wiki/Teruel_Cathedral"
+  ],
+  [
+   "Wikipedia: fuente del Torico",
+   "https://es.wikipedia.org/wiki/Fuente_del_Torico"
+  ],
+  [
+   "Wikipedia: acueducto Los Arcos",
+   "https://es.wikipedia.org/wiki/Acueducto_Los_Arcos_(Teruel)"
+  ],
+  [
+   "spain.info: fuente del Torico",
+   "https://www.spain.info/en/places-of-interest/fuente-torico/"
+  ],
+  [
+   "Wikipedia: iglesia de San Pedro",
+   "https://en.wikipedia.org/wiki/San_Pedro,_Teruel"
+  ],
+  [
+   "Turismo de Aragón: Mausoleo de los Amantes",
+   "https://www.turismodearagon.com/ficha/mausoleo-de-los-amantes-iglesia-y-torre-de-san-pedro/"
+  ],
+  [
+   "Wikipedia: torre de San Martín",
+   "https://en.wikipedia.org/wiki/Torre_de_San_Mart%C3%ADn"
+  ],
+  [
+   "spain.info: escalinata",
+   "https://www.spain.info/en/places-of-interest/staircase/"
+  ],
+  [
+   "spain.info: acueducto Los Arcos",
+   "https://www.spain.info/en/places-of-interest/los-arcos-aqueduct/"
+  ],
+  [
+   "Guía Michelin: Yain",
+   "https://guide.michelin.com/ar/es/aragon/teruel/restaurante/yain"
+  ],
+  [
+   "Viajeros Callejeros: dónde comer en Teruel (mayo 2025)",
+   "https://www.viajeroscallejeros.com/donde-comer-en-teruel/"
+  ],
+  [
+   "Guía Michelin: La Barrica",
+   "https://guide.michelin.com/kr/en/aragon/teruel/restaurant/la-barrica"
+  ],
+  [
+   "Gastroranking: Mesón del Óvalo",
+   "https://gastroranking.es/r/meson-del-ovalo_28782/"
+  ],
+  [
+   "Guía Repsol: Locavore",
+   "https://www.guiarepsol.com/es/fichas/restaurante/locavore-332068/"
+  ]
+ ],
+ "city": "Teruel"
+}
