@@ -32,7 +32,7 @@ const save = () => {
 
 const heard = new Set();
 let listFrom = null, suggested = null;
-let trips = [], trip, curios = [], camera, data, graph, map, watch = null, wake = null;
+let trips = [], trip, city = null, curios = [], camera, data, graph, map, watch = null, wake = null;
 const cache = new Map();
 const stops = () => trip.days[S.day].stops;
 const stop = () => stops()[S.idx];
@@ -56,7 +56,7 @@ async function loadDay(i, { keepIdx = false } = {}) {
   if (S.day !== i) return;
   data = cache.get(url);
   graph = buildGraph(data.graph);
-  map.setData(data);
+  map.setData(data, city);
   reroute();
   render();
   frame();
@@ -201,13 +201,19 @@ function nearbyCurio(p) {
   voice.say(`${tr(c, 'name')}. ${tr(c, 'text')}`);
 }
 
+let offRoute = false;
 function follow(p) {
   if (!onMap(p)) {
+    // Al salir del recorrido se aleja una vez, para ver más calles alrededor.
+    if (!offRoute) map.view.s = Math.min(map.view.s, 0.9);
+    offRoute = true;
     S.path = null;
     S.steps = [];
-    status(`Estás fuera del mapa de este día. ${target().name} queda a ${fmtDist(dist(p, pos(target())))} hacia ${dirName(bearing(p, pos(target())))}.`);
+    status(`Fuera del recorrido de hoy. ${target().name} queda a ${fmtDist(dist(p, pos(target())))} hacia ${dirName(bearing(p, pos(target())))}.`);
     return;
   }
+  if (offRoute) map.view.s = Math.max(map.view.s, 2);
+  offRoute = false;
   if (!S.path || progress(S.path.points, p).off > OFF_ROUTE) {
     reroute();
     render();
@@ -734,6 +740,7 @@ async function loadTrip(id) {
   const res = await fetch(`data/${tripId}/trip.json`);
   trip = await res.json();
   curios = await fetch(`data/${tripId}/curios.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  city = null;
   saved = read(key(), {});
   heard.clear();
   listFrom = null;
@@ -748,6 +755,17 @@ async function loadTrip(id) {
   status('');
   await loadDay(S.day, { keepIdx: true });
   checkSaved();
+  loadCity(tripId);
+}
+
+/* La base de la ciudad pesa más: se suma después de mostrar la primera pantalla. */
+async function loadCity(id) {
+  await new Promise(done => setTimeout(done, 1500));
+  const next = await fetch(`data/${id}/city.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!next || id !== tripId) return;
+  city = next;
+  map.setData(data, city);
+  map.draw();
 }
 
 async function init() {
