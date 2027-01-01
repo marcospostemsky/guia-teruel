@@ -1,0 +1,3 @@
+tools/raw/*.json
+.DS_Store
+capturas/
