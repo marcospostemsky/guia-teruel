@@ -154,7 +154,7 @@ export class StreetMap {
     const near = p => { const [a, b] = this.screen(this.world(p)); return Math.hypot(a - x, b - y); };
     const stops = this.state.stops.map((s, i) => ({ type: 'stop', index: i, d: near([s.lat, s.lon]) }));
     const food = this.data.food.map(f => ({ type: 'food', food: f, d: near([f.lat, f.lon]) }));
-    const curios = (this.state.curios || []).map(c => ({ type: 'curio', curio: c, d: near([c.lat, c.lon]) - 4 }));
+    const curios = (this.curioSpots || []).map(p => ({ type: 'curio', curio: p.c, d: Math.hypot(p.x - x, p.y - y) - 4 }));
     const hit = [...stops, ...curios, ...food].filter(h => h.d < 24).sort((a, b) => a.d - b.d)[0];
     if (hit) this.onTap?.(hit);
   }
@@ -289,7 +289,7 @@ export class StreetMap {
 
   labels(color, halo) {
     const ctx = this.ctx, placed = [], used = new Set();
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px -apple-system, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const st of this.geo.streets) {
@@ -347,7 +347,7 @@ export class StreetMap {
 
   text(str, x, y, color, halo, align = 'left', weight = 600) {
     const ctx = this.ctx;
-    ctx.font = `${weight} 12px system-ui, sans-serif`;
+    ctx.font = `${weight} 12px -apple-system, system-ui, sans-serif`;
     ctx.textAlign = align;
     ctx.textBaseline = 'middle';
     ctx.lineWidth = 3.5;
@@ -369,15 +369,65 @@ export class StreetMap {
     }
   }
 
+  /* Marcadores de curiosidades. Los nombres aparecen al acercarse y solo si no pisan a otros. */
   drawCurios(v) {
+    const ctx = this.ctx, chosen = this.state.picked?.name, color = v('--curio');
+    const stops = this.state.stops.map(s => this.screen(this.world([s.lat, s.lon])));
+    const shown = [];
     for (const c of this.state.curios || []) {
-      const picked = this.state.picked?.name === c.name;
-      const [x, y] = this.dot([c.lat, c.lon], picked ? 12 : 9, '#7a4fc4');
-      this.ctx.font = '700 12px system-ui, sans-serif';
-      this.ctx.textAlign = 'center';
-      this.ctx.textBaseline = 'middle';
-      this.ctx.fillStyle = '#fff';
-      this.ctx.fillText('?', x, y + 0.5);
+      let [x, y] = this.screen(this.world([c.lat, c.lon]));
+      if (x < -20 || x > this.w + 20 || y < -20 || y > this.h + 20) continue;
+      // Si quedaría tapada por una parada, se corre hacia un costado.
+      for (const [sx, sy] of stops) {
+        const d = Math.hypot(x - sx, y - sy);
+        if (d >= 24) continue;
+        const a = d > 1 ? Math.atan2(y - sy, x - sx) : -Math.PI / 4;
+        x = sx + Math.cos(a) * 25;
+        y = sy + Math.sin(a) * 25;
+      }
+      shown.push({ c, x, y, picked: c.name === chosen });
+    }
+    this.curioSpots = shown;
+    // La elegida va última, encima de todas.
+    shown.sort((a, b) => a.picked - b.picked);
+    const radius = this.view.s < 0.8 ? 8 : 11;
+    for (const { x, y, picked } of shown) {
+      const r = picked ? 15 : radius;
+      ctx.beginPath();
+      ctx.arc(x, y, r + 2, 0, 7);
+      ctx.fillStyle = picked ? v('--tile') : '#fff';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 7);
+      ctx.fillStyle = color;
+      ctx.fill();
+      const a = r * 0.7, b = r * 0.17;
+      ctx.beginPath();
+      ctx.moveTo(x, y - a);
+      ctx.quadraticCurveTo(x + b, y - b, x + a, y);
+      ctx.quadraticCurveTo(x + b, y + b, x, y + a);
+      ctx.quadraticCurveTo(x - b, y + b, x - a, y);
+      ctx.quadraticCurveTo(x - b, y - b, x, y - a);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+    }
+    const taken = [
+      ...shown.map(p => [p.x - radius, p.y - radius, p.x + radius, p.y + radius]),
+      ...stops.map(([x, y]) => [x - 16, y - 24, x + 90, y + 16])
+    ];
+    for (let i = shown.length - 1; i >= 0; i--) {
+      const { c, x, y, picked } = shown[i];
+      if (!picked && this.view.s < 1.7) continue;
+      const full = (this.state.lang === 'en' && c.en?.name) || c.name;
+      const name = full.length > 28 ? `${full.slice(0, 27).trimEnd()}…` : full;
+      ctx.font = '600 12px -apple-system, system-ui, sans-serif';
+      const width = ctx.measureText(name).width;
+      const right = x + 16 + width < this.w;
+      const left = right ? x + 16 : x - 16 - width;
+      const box = [left, y - 9, left + width, y + 9];
+      if (!picked && taken.some(t => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
+      taken.push(box);
+      this.text(name, left, y, v('--curio-ink'), v('--map'));
     }
   }
 
@@ -386,7 +436,7 @@ export class StreetMap {
       const current = i === this.state.current;
       if (current) this.dot([s.lat, s.lon], 23, 'rgba(242,183,5,.35)', 'rgba(242,183,5,.8)');
       const [x, y] = this.dot([s.lat, s.lon], 14, v(this.state.done[s.id] ? '--brick' : '--green'));
-      this.ctx.font = '700 13px system-ui, sans-serif';
+      this.ctx.font = '700 13px -apple-system, system-ui, sans-serif';
       this.ctx.textAlign = 'center';
       this.ctx.textBaseline = 'middle';
       this.ctx.fillStyle = '#fff';

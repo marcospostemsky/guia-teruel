@@ -1,5 +1,5 @@
 // Subí VERSION cada vez que cambie un archivo de la app.
-const VERSION = 'guia-app-v6';
+const VERSION = 'guia-app-v7';
 const MAPS = 'guia-mapas';
 const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'data/trips.json', 'data/amsterdam/trip.json', 'data/amsterdam/curios.json',
   'data/teruel/trip.json', 'data/teruel/curios.json',
@@ -21,6 +21,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const { request } = e;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  // Quien pide "reload" quiere la versión del servidor (guardar mapas de nuevo).
+  if (request.cache === 'reload') return;
   e.respondWith(caches.match(request, { ignoreSearch: true }).then(hit =>
     hit || (request.mode === 'navigate' ? fetch(request).catch(() => caches.match('index.html')) : fetch(request))));
 });
