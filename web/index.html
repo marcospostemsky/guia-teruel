@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Guía de viajes</title>
-<meta name="theme-color" content="#0e4d43">
+<meta name="theme-color" content="#0e4d43" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a2a25" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Viajes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,9 +15,31 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.500-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="m10 21 2-6-2-3 1-4 3 3 3 1M11 8l-4 2-1 3M13 15l2 2 1 4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-1v13c3-1 6-.5 8 1 2-1.500 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v13"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 16v5M16.500 18.500h5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h8"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.500 1-3.500 4-3.500 7v4H17"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6.500M20 4v7h-7"/></symbol>
+</svg>
 <header>
-  <div class="bar"><h1><select id="trip" aria-label="Elegir viaje"></select></h1><span id="offline" role="status">Guardando…</span></div>
-  <div id="days" class="days"></div>
+  <div class="bar">
+    <div class="title"><h1><select id="trip" aria-label="Elegir viaje"></select><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></h1><span id="offline" role="status">Guardando…</span></div>
+    <div id="days" class="days"></div>
+  </div>
   <div id="chips" class="chips"></div>
 </header>
 <main>
@@ -25,27 +48,31 @@
     <svg id="bArrow" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 24 25l-9-6-9 6Z" fill="currentColor"/></svg>
     <div><b id="bText"></b><small id="bSub"></small></div>
   </div>
-  <button id="nearby" class="nearby" hidden></button>
-  <div id="status" class="status" role="status" hidden></div>
+  <div class="toasts">
+    <button id="nearby" class="nearby" hidden></button>
+    <div id="status" class="status" role="status" hidden></div>
+  </div>
   <div id="install" class="install" hidden>
     <p><b>Instalala:</b> tocá <span aria-label="Compartir">el botón Compartir</span> de Safari y después <b>“Agregar a inicio”</b>.</p>
-    <button id="installClose" aria-label="Cerrar">✕</button>
+    <button id="installClose" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="tools">
-    <button id="camera" aria-label="Guiarme con la cámara">📷</button>
-    <button id="compass" aria-label="Girar el mapa con la brújula">🧭</button>
-    <button id="zoomin" aria-label="Acercar">+</button>
-    <button id="zoomout" aria-label="Alejar">−</button>
-    <button id="recenter" aria-label="Centrar el mapa">◎</button>
+    <button id="camera" aria-label="Guiarme con la cámara"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></button>
+    <button id="compass" aria-label="Girar el mapa con la brújula"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></button>
+    <button id="zoomin" aria-label="Acercar"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button id="zoomout" aria-label="Alejar"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+    <button id="recenter" aria-label="Centrar el mapa"><svg class="i" aria-hidden="true"><use href="#i-locate"/></svg></button>
   </div>
   <button id="walk" class="walk">Empezar a caminar</button>
 </main>
 <section id="sheet">
+  <button id="grab" aria-label="Agrandar o achicar el panel"></button>
   <nav role="tablist">
-    <button role="tab" data-tab="story">Relato</button>
-    <button role="tab" data-tab="route">Cómo llegar</button>
-    <button role="tab" data-tab="food">Comer</button>
-    <button role="tab" data-tab="more">Más</button>
+    <button role="tab" data-tab="story"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Relato</span></button>
+    <button role="tab" data-tab="curios"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>Curiosidades</span><em id="curioCount" hidden></em></button>
+    <button role="tab" data-tab="route"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg><span>Cómo llegar</span></button>
+    <button role="tab" data-tab="food"><svg class="i" aria-hidden="true"><use href="#i-food"/></svg><span>Comer</span></button>
+    <button role="tab" data-tab="more"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg><span>Más</span></button>
   </nav>
   <div id="content"></div>
 </section>
@@ -53,7 +80,7 @@
   <video playsinline muted autoplay></video>
   <div class="marks"></div>
   <div class="guide"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 24 25l-9-6-9 6Z" fill="currentColor"/></svg><b></b><small></small></div>
-  <button class="close" aria-label="Cerrar la cámara">✕ Cerrar</button>
+  <button class="close" aria-label="Cerrar la cámara"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg> Cerrar</button>
 </div>
 <script type="module" src="js/app.js"></script>
 </body>

@@ -28,15 +28,17 @@ export function unlock() {
 }
 
 /** Habla frase por frase (iOS y Chrome cortan los textos largos). */
-export function say(text, { interrupt = false } = {}) {
+export function say(text, { interrupt = false, turn = false } = {}) {
   if (!synth) return;
   if (interrupt) stop();
-  for (const part of text.match(/[^.!?]+[.!?]*/g) || [text]) {
+  // El punto corta la frase solo si después hay un espacio (no en "1.5").
+  for (const part of text.match(/.+?(?:[.!?]+(?=\s|$)|$)/gs) || [text]) {
     const u = new SpeechSynthesisUtterance(part.trim());
     u.lang = voice?.lang || (lang === 'en' ? 'en-GB' : 'es-ES');
     if (voice) u.voice = voice;
     u.rate = 0.98;
     u.onend = u.onerror = () => { pending = pending.filter(x => x !== u); };
+    u.turn = turn;
     pending.push(u);
     synth.speak(u);
   }
@@ -54,8 +56,9 @@ export function setLang(code) {
 
 /** Un giro no puede esperar: se dice ya y después se retoma lo que se estaba contando. */
 export function urgent(text) {
-  const rest = pending.map(u => u.text);
+  // Un giro anterior ya quedó viejo: no se repite.
+  const rest = pending.filter(u => !u.turn).map(u => u.text);
   stop();
-  say(text);
+  say(text, { turn: true });
   for (const t of rest) say(t);
 }

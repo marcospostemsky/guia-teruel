@@ -196,5 +196,302 @@
    "name": "A courtyard ringed by water",
    "text": "The Begijnhof was once completely surrounded by water, with a single bridge as its entrance. The entrance from Spui dates from the nineteenth century."
   }
+ },
+ {
+  "name": "La placa de Chet Baker",
+  "lat": 52.37653,
+  "lon": 4.89967,
+  "text": "En mayo de 1988 el trompetista Chet Baker murió al caer desde una ventana del Hotel Prins Hendrik. Esta pequeña placa, colocada en 1999, lo recuerda gracias a la insistencia de un admirador.",
+  "url": "https://nl.wikipedia.org/wiki/Plaquette_Chet_Baker",
+  "en": {
+   "name": "The Chet Baker plaque",
+   "text": "In May 1988 trumpeter Chet Baker died after falling from a window of the Hotel Prins Hendrik. This small plaque, unveiled in 1999, exists thanks to a persistent fan."
+  }
+ },
+ {
+  "name": "San Nicolás frente a la estación",
+  "lat": 52.37637,
+  "lon": 4.90123,
+  "text": "Esta iglesia católica se construyó entre 1884 y 1887 y reemplazó a una iglesia escondida en un altillo, que vas a pasar en un rato. En 2025 ascendió a co-catedral, por los 750 años de Ámsterdam.",
+  "url": "https://nl.wikipedia.org/wiki/Co-kathedrale_basiliek_van_de_Heilige_Nicolaas",
+  "en": {
+   "name": "Saint Nicholas by the station",
+   "text": "This Catholic church was built between 1884 and 1887 and replaced a hidden church in an attic, which you will pass soon. In 2025 it became a co-cathedral, for the city's 750th birthday."
+  }
+ },
+ {
+  "name": "Una iglesia escondida en el altillo",
+  "lat": 52.37517,
+  "lon": 4.89937,
+  "text": "Desde afuera parece una casa de canal cualquiera. Cuando los católicos no podían celebrar misa en público, un comerciante de medias armó arriba una iglesia, a partir de 1661. Hoy es museo.",
+  "url": "https://nl.wikipedia.org/wiki/Museum_Ons%27_Lieve_Heer_op_Solder",
+  "en": {
+   "name": "A church hidden in the attic",
+   "text": "From outside it looks like any canal house. When Catholics could not hold public mass, a stocking merchant built a church upstairs, from 1661. Today it is a museum."
+  }
+ },
+ {
+  "name": "La casa más vieja",
+  "lat": 52.37415,
+  "lon": 4.89642,
+  "text": "La Warmoesstraat es una de las calles más antiguas de la ciudad. En 2012, estudiando los anillos de la madera, descubrieron que la casa del número 90 es de alrededor de 1485: la vivienda más antigua que sigue en pie.",
+  "url": "https://nl.wikipedia.org/wiki/Warmoesstraat_(Amsterdam)",
+  "en": {
+   "name": "The oldest house",
+   "text": "Warmoesstraat is one of the oldest streets in the city. In 2012 tree ring dating showed that the house at number 90 dates from about 1485, the oldest dwelling still standing."
+  }
+ },
+ {
+  "name": "La Bolsa de Berlage",
+  "lat": 52.37513,
+  "lon": 4.89622,
+  "text": "Este gran edificio de ladrillo del arquitecto Berlage fue la Bolsa de comercio de la ciudad desde 1903. Hoy se usa para exposiciones y congresos.",
+  "url": "https://nl.wikipedia.org/wiki/Beurs_van_Berlage",
+  "en": {
+   "name": "Berlage's Exchange",
+   "text": "This big brick building by the architect Berlage was the city's commodity exchange from 1903. Today it hosts exhibitions and conferences."
+  }
+ },
+ {
+  "name": "Balazos después de la liberación",
+  "lat": 52.37339,
+  "lon": 4.8928,
+  "text": "El 7 de mayo de 1945, con Alemania ya rendida, una multitud festejaba en la plaza esperando a los canadienses. Marinos alemanes abrieron fuego desde un balcón. Las piedras con nombres recuerdan a las víctimas.",
+  "url": "https://nl.wikipedia.org/wiki/Monument_voor_Damslachtoffers_7_mei_1945",
+  "en": {
+   "name": "Gunfire after liberation",
+   "text": "On 7 May 1945, after Germany had surrendered, crowds were celebrating here while waiting for the Canadians. German navy men opened fire from a balcony. The named stones remember the victims."
+  }
+ },
+ {
+  "name": "El correo apodado «ciudad de peras»",
+  "lat": 52.37359,
+  "lon": 4.89008,
+  "text": "Magna Plaza fue el correo central, construido entre 1895 y 1899. Sus torrecitas en forma de pera estaban pensadas para recibir los cables del teléfono, que al final fueron bajo tierra. De ahí el apodo Perenburg.",
+  "url": "https://nl.wikipedia.org/wiki/Magna_Plaza",
+  "en": {
+   "name": "The post office nicknamed Pear Castle",
+   "text": "Magna Plaza was the main post office, built from 1895 to 1899. Its pear shaped turrets were meant to hold telephone wires, which ended up underground. Hence the nickname Perenburg."
+  }
+ },
+ {
+  "name": "Dos cabezas que no se miran",
+  "lat": 52.37204,
+  "lon": 4.89312,
+  "text": "La fuente del artista Mark Manders, puesta en 2017, son dos cabezas de bronce que miran hacia lados opuestos y parecen muy antiguas y gastadas. Pesa 27 toneladas.",
+  "url": "https://nl.wikipedia.org/wiki/Rokinfontein",
+  "en": {
+   "name": "Two heads looking away",
+   "text": "Mark Manders' fountain, placed in 2017, shows two bronze heads looking away from each other that seem ancient and worn. It weighs 27 tonnes."
+  }
+ },
+ {
+  "name": "La columna de un milagro",
+  "lat": 52.37026,
+  "lon": 4.89237,
+  "text": "Recuerda el llamado Milagro de Ámsterdam, de 1345. Está armada con trozos originales de la capilla medieval que hubo acá y que fue demolida en 1908.",
+  "url": "https://nl.wikipedia.org/wiki/Mirakelkolom",
+  "en": {
+   "name": "The pillar of a miracle",
+   "text": "It recalls the so called Miracle of Amsterdam of 1345. It was assembled from original pieces of the medieval chapel that stood here until it was demolished in 1908."
+  }
+ },
+ {
+  "name": "La reina a caballo",
+  "lat": 52.36918,
+  "lon": 4.89231,
+  "text": "Querían retratar a la reina Guillermina hablando por la radio durante la guerra, pero la escultora Theresia van der Pant, conocida por sus animales, prefirió mostrarla joven y a caballo. Su hija Juliana ayudó a elegir la ropa.",
+  "url": "https://nl.wikipedia.org/wiki/Ruiterstandbeeld_koningin_Wilhelmina_(Amsterdam)",
+  "en": {
+   "name": "The queen on horseback",
+   "text": "The plan was to show Queen Wilhelmina speaking on wartime radio, but sculptor Theresia van der Pant, known for animals, showed her young and on horseback. Her daughter Juliana helped choose the outfit."
+  }
+ },
+ {
+  "name": "La casa con agua por tres lados",
+  "lat": 52.36939,
+  "lon": 4.89468,
+  "text": "La Casa de los Tres Canales, de alrededor de 1610, está rodeada de agua por tres de sus lados y tiene un frente escalonado hacia cada canal.",
+  "url": "https://nl.wikipedia.org/wiki/Huis_aan_de_Drie_Grachten",
+  "en": {
+   "name": "Water on three sides",
+   "text": "The House on Three Canals, from around 1610, has water on three sides and a stepped gable facing each canal."
+  }
+ },
+ {
+  "name": "El pilluelo del Spui",
+  "lat": 52.36878,
+  "lon": 4.88903,
+  "text": "El Lieverdje representa a los chicos de la calle de Ámsterdam, traviesos pero de buen corazón. En los años sesenta se volvió punto de reunión de happenings contra el tabaco, justo porque lo había pagado una fábrica de cigarrillos.",
+  "url": "https://nl.wikipedia.org/wiki/Het_Lieverdje",
+  "en": {
+   "name": "The little rascal of Spui",
+   "text": "Het Lieverdje stands for Amsterdam's street kids, mischievous but good hearted. In the 1960s it became the spot for anti smoking happenings, since a cigarette company had sponsored it."
+  }
+ },
+ {
+  "name": "La iglesia de los Peregrinos",
+  "lat": 52.36936,
+  "lon": 4.89018,
+  "text": "Esta iglesia del patio fue la capilla de las beguinas y desde 1607 tiene culto en inglés. Por unos años vinieron acá los Pilgrim Fathers, los pioneros que después emigraron a América.",
+  "url": "https://nl.wikipedia.org/wiki/Engelse_Hervormde_Kerk_(Amsterdam)",
+  "en": {
+   "name": "The Pilgrims' church",
+   "text": "This church in the courtyard was the beguines' chapel and has held services in English since 1607. For a few years the Pilgrim Fathers, who later sailed to America, attended here."
+  }
+ },
+ {
+  "name": "La puerta de los que raspaban madera",
+  "lat": 52.36774,
+  "lon": 4.89105,
+  "text": "Este portón es lo que queda de un correccional de 1596 donde los presos raspaban madera de Brasil para hacer tintura. Arriba se lee que a las bestias salvajes hay que domarlas.",
+  "url": "https://nl.wikipedia.org/wiki/Rasphuis_(Amsterdam)",
+  "en": {
+   "name": "The gate of the wood raspers",
+   "text": "This gate is what remains of a house of correction from 1596, where inmates rasped brazilwood to make dye. The inscription says wild beasts must be tamed."
+  }
+ },
+ {
+  "name": "El Loro, iglesia disimulada",
+  "lat": 52.37121,
+  "lon": 4.89159,
+  "text": "En plena Kalverstraat está De Papegaai, el Loro. Nació en 1672 como iglesia católica clandestina en una casa alquilada. La actual, de 1848, fue la primera iglesia neogótica de la ciudad.",
+  "url": "https://nl.wikipedia.org/wiki/De_Papegaai_(Amsterdam)",
+  "en": {
+   "name": "The Parrot, a discreet church",
+   "text": "On busy Kalverstraat stands De Papegaai, the Parrot. It began in 1672 as a hidden Catholic church in a rented house. The present one, from 1848, was the city's first neo Gothic church."
+  }
+ },
+ {
+  "name": "La casa más angosta",
+  "lat": 52.37123,
+  "lon": 4.89767,
+  "text": "En Oude Hoogstraat 22 está el que llaman la casa más chica de Ámsterdam: 2,02 metros de ancho por 5 de fondo.",
+  "url": "https://nl.wikipedia.org/wiki/Kleinste_huis_van_Amsterdam",
+  "en": {
+   "name": "The narrowest house",
+   "text": "At Oude Hoogstraat 22 stands what is called the smallest house in Amsterdam: 2.02 metres wide and 5 metres deep."
+  }
+ },
+ {
+  "name": "El cuartel de las especias",
+  "lat": 52.371,
+  "lon": 4.89803,
+  "text": "El Oost-Indisch Huis fue la sede en Ámsterdam de la Compañía Holandesa de las Indias Orientales. Acá se reclutaban tripulaciones y se guardaban los mapas. Si está abierto, asomate al patio.",
+  "url": "https://nl.wikipedia.org/wiki/Oost-Indisch_Huis_(Amsterdam)",
+  "en": {
+   "name": "Headquarters of the spice trade",
+   "text": "The East India House was the Amsterdam seat of the Dutch East India Company. Crews were recruited here and charts were kept inside. If it is open, peek into the courtyard."
+  }
+ },
+ {
+  "name": "El puente con calabozos",
+  "lat": 52.3746,
+  "lon": 4.88946,
+  "text": "El Torensluis, de 1648, es el más viejo de Ámsterdam que se conserva en su estado original. Tenía una torre encima, y debajo todavía están los calabozos. El busto es del escritor Multatuli.",
+  "url": "https://nl.wikipedia.org/wiki/Torensluis",
+  "en": {
+   "name": "The bridge with dungeons",
+   "text": "The Torensluis, from 1648, is the oldest Amsterdam bridge still in its original state. A tower once stood on it, and the dungeons are still underneath. The bust is the writer Multatuli."
+  }
+ },
+ {
+  "name": "Las seis cabezas",
+  "lat": 52.37638,
+  "lon": 4.88744,
+  "text": "Cuenta la leyenda que las cabezas de esta fachada son de seis ladrones que una cocinera decapitó uno por uno. En realidad son dioses: Apolo, Ceres, Mercurio, Minerva, Baco y Diana.",
+  "url": "https://nl.wikipedia.org/wiki/Huis_met_de_Hoofden",
+  "en": {
+   "name": "The six heads",
+   "text": "Legend says the heads on this façade belong to six robbers a kitchen maid beheaded one by one. In fact they are gods: Apollo, Ceres, Mercury, Minerva, Bacchus and Diana."
+  }
+ },
+ {
+  "name": "La estatua de Ana",
+  "lat": 52.37434,
+  "lon": 4.88353,
+  "text": "Junto a la pared sur de la iglesia está la estatua de Ana Frank, del escultor Mari Andriessen. La inauguraron en 1977 y estuvo presente Otto Frank, su padre.",
+  "url": "https://nl.wikipedia.org/wiki/Beeld_van_Anne_Frank_(Westermarkt)",
+  "en": {
+   "name": "Anne's statue",
+   "text": "Beside the church stands the statue of Anne Frank by Mari Andriessen. It was unveiled in 1977 in the presence of her father, Otto Frank."
+  }
+ },
+ {
+  "name": "Un templo de ciencias y artes",
+  "lat": 52.36999,
+  "lon": 4.88425,
+  "text": "Felix Meritis, «feliz por los méritos», se inauguró en 1788 como centro cultural de una sociedad de burgueses ilustrados. Entre 1947 y 1981 fue la sede nacional del Partido Comunista.",
+  "url": "https://nl.wikipedia.org/wiki/Felix_Meritis",
+  "en": {
+   "name": "A temple of arts and science",
+   "text": "Felix Meritis, happy through merit, opened in 1788 as the cultural centre of a society of enlightened citizens. From 1947 to 1981 it was the Communist Party headquarters."
+  }
+ },
+ {
+  "name": "Cerveza a cambio de una estatua",
+  "lat": 52.36866,
+  "lon": 4.8814,
+  "text": "El hombre de bronce que acaricia un gato frente al café Festina Lente es obra de Albert Zweep. El artista tomaba ahí de fiado y, como no podía pagar la cuenta, saldó la deuda con una escultura.",
+  "url": "https://nl.wikipedia.org/wiki/Vaste_klant",
+  "en": {
+   "name": "Drinks paid with a statue",
+   "text": "The bronze man stroking a cat outside café Festina Lente is by Albert Zweep. The artist drank there on credit and, unable to pay his tab, settled it with a sculpture."
+  }
+ },
+ {
+  "name": "Buscá al hombrecito que serrucha",
+  "lat": 52.3633,
+  "lon": 4.88067,
+  "text": "En un árbol del Leidsebosje hay un hombrecito de hierro serruchando la misma rama que lo sostiene. Apareció de noche en 1989 y su autor sigue siendo anónimo. Miren para arriba.",
+  "url": "https://nl.wikipedia.org/wiki/Boomzagertje",
+  "en": {
+   "name": "Look for the little sawyer",
+   "text": "In a tree in Leidsebosje a tiny iron man is sawing a branch. He appeared overnight in 1989 and his maker is still anonymous. Look up."
+  }
+ },
+ {
+  "name": "Mil seiscientos pilotes",
+  "lat": 52.36338,
+  "lon": 4.88246,
+  "text": "El Hirschgebouw se abrió en 1912 para la tienda de moda Hirsch. Para sostenerlo clavaron más de 1.600 pilotes de madera nuevos, que se sumaron a unos 500 que ya estaban.",
+  "url": "https://nl.wikipedia.org/wiki/Hirschgebouw",
+  "en": {
+   "name": "Sixteen hundred piles",
+   "text": "The Hirsch building opened in 1912 for the Hirsch fashion store. More than 1,600 new wooden piles were driven in to hold it, on top of about 500 already there."
+  }
+ },
+ {
+  "name": "La iglesia que tomaron los hippies",
+  "lat": 52.36213,
+  "lon": 4.88375,
+  "text": "Paradiso funciona en un edificio de 1880 de una asociación religiosa. En 1967 lo ocuparon unos hippies para tener club propio, y en los primeros meses de la sala ya tocaba Pink Floyd.",
+  "url": "https://nl.wikipedia.org/wiki/Paradiso_(Amsterdam)",
+  "en": {
+   "name": "The church the hippies took",
+   "text": "Paradiso is in an 1880 building of a religious association. Hippies squatted it in 1967 to have their own club, and within its first months as a venue Pink Floyd played here."
+  }
+ },
+ {
+  "name": "Siete casas, siete países",
+  "lat": 52.36164,
+  "lon": 4.8773,
+  "text": "En la Roemer Visscherstraat, siete casas de 1894 imitan cada una el estilo de un país: Alemania, Francia, España, Italia, Rusia, Holanda e Inglaterra. Jugá a adivinar cuál es cuál.",
+  "url": "https://nl.wikipedia.org/wiki/Zevenlandenhuizen",
+  "en": {
+   "name": "Seven houses, seven countries",
+   "text": "On Roemer Visscherstraat, seven houses from 1894 each copy the style of a country: Germany, France, Spain, Italy, Russia, the Netherlands and England. Try guessing which is which."
+  }
+ },
+ {
+  "name": "La colección de la familia",
+  "lat": 52.35799,
+  "lon": 4.88132,
+  "text": "El museo Van Gogh existe porque la cuñada del pintor, Jo van Gogh-Bonger, y después su sobrino conservaron las obras. En 1962 la familia las cedió al Estado, y el museo abrió en 1973.",
+  "url": "https://nl.wikipedia.org/wiki/Van_Gogh_Museum",
+  "en": {
+   "name": "The family collection",
+   "text": "The Van Gogh Museum exists because the painter's sister in law, Jo van Gogh-Bonger, and then his nephew kept the works together. In 1962 the family passed them to the state, and the museum opened in 1973."
+  }
  }
 ]

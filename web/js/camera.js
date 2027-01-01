@@ -62,7 +62,8 @@ export class CameraView {
       .filter(p => Math.abs(p.a) < FOV / 2).sort((a, b) => a.d - b.d).slice(0, 5);
     const keys = new Set(visible.map(p => p.kind + p.name));
     for (const el of [...this.marks.children]) if (!keys.has(el.dataset.key)) el.remove();
-    visible.forEach((p, i) => {
+    let top = 90;
+    visible.forEach(p => {
       const key = p.kind + p.name;
       // Se reutiliza el botón para que un toque no se pierda entre un dibujo y el siguiente.
       let el = [...this.marks.children].find(m => m.dataset.key === key);
@@ -76,8 +77,12 @@ export class CameraView {
       el.onclick = p.kind === 'curio' ? e => { e.stopPropagation(); this.onPick(p); } : null;
       el.children[0].textContent = p.name;
       el.children[1].textContent = fmtDist(p.d) + (p.kind === 'curio' ? ' · tocá para saber' : '');
-      el.style.left = `${width / 2 + (p.a / (FOV / 2)) * (width / 2)}px`;
-      el.style.top = `${90 + i * 74}px`;
+      // Entero dentro de la pantalla y sin pisar al de arriba.
+      const half = el.offsetWidth / 2 + 6;
+      const x = width / 2 + (p.a / (FOV / 2)) * (width / 2);
+      el.style.left = `${Math.max(half, Math.min(width - half, x))}px`;
+      el.style.top = `${top}px`;
+      top += el.offsetHeight + 8;
     });
   }
 }
