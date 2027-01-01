@@ -12,3 +12,10 @@ La cámara ubica lugares con GPS y brújula; no reconoce imágenes.
 Al publicar un cambio, subir `VERSION` en `web/sw.js`.
 
 Mapa y lugares: © colaboradores de OpenStreetMap, licencia ODbL.
+
+## Publicación
+
+https://marcospostemsky.github.io/guia-teruel/ sirve la rama `gh-pages`, que es la carpeta `web/`:
+
+    git push origin main
+    git subtree push --prefix web origin gh-pages
