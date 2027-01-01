@@ -163,6 +163,18 @@ function onPosition(p, accuracy, { simulated = false } = {}) {
   renderLive();
 }
 
+/* Al tocar "Escuchar" se dice qué revisar: el modo silencio no se puede detectar desde la web. */
+let voiceHint = false;
+function speakTapped(text) {
+  if (!voice.available) return notice('Este navegador no tiene voz. Abrí la guía en Safari.', 'close', () => {});
+  voice.say(text, { interrupt: true });
+  if (voiceHint) return;
+  voiceHint = true;
+  notice('¿No se escucha? Sacá el modo silencio y subí el volumen', 'play', () => {});
+  setTimeout(() => { if ($('nearby').textContent.startsWith('¿No se escucha')) $('nearby').hidden = true; }, 7000);
+}
+const voiceFailed = () => notice('El teléfono no pudo reproducir la voz. Cerrá la app, volvé a abrirla y tocá Escuchar', 'close', () => {});
+
 /* Aviso flotante que se toca. */
 let noticeAction = null;
 function notice(text, glyph, action) {
@@ -692,7 +704,7 @@ document.addEventListener('click', e => {
     S.open = false;
     return render();
   }
-  if (act === 'curio-speak') { voice.unlock(); voice.say(`${tr(S.curio, 'name')}. ${tr(S.curio, 'text')}`, { interrupt: true }); }
+  if (act === 'curio-speak') speakTapped(`${tr(S.curio, 'name')}. ${tr(S.curio, 'text')}`);
   if (act === 'curio-go') goTo(S.curio);
   if (act === 'curio') return showCurio(curios[+b.dataset.i], { center: true });
   if (act === 'curio-list') { S.curio = null; render(); $('content').scrollTop = 0; return; }
@@ -700,7 +712,7 @@ document.addEventListener('click', e => {
   if (act === 'update') return updateApp();
   if (b.id === 'zoomin') return map.zoom(1.4);
   if (b.id === 'zoomout') return map.zoom(1 / 1.4);
-  if (act === 'speak') { voice.unlock(); voice.say(`${tr(stop(), 'name')}. ${tr(stop(), 'story')}`, { interrupt: true }); if (!voice.available) status('Este navegador no tiene voz.'); }
+  if (act === 'speak') speakTapped(`${tr(stop(), 'name')}. ${tr(stop(), 'story')}`);
   if (act === 'hush') voice.stop();
   if (act === 'next') { stopSim(); goNext(); }
   if (act === 'food') goTo(data.food[+b.dataset.i]);
@@ -771,6 +783,7 @@ async function loadCity(id) {
 async function init() {
   trips = await (await fetch('data/trips.json')).json();
   voice.setLang(S.lang);
+  voice.onProblem(voiceFailed);
   $('trip').innerHTML = trips.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('');
   $('trip').addEventListener('change', e => loadTrip(e.target.value).catch(err => status(err.message)));
   map = new StreetMap($('map'), {
