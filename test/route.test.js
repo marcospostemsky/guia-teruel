@@ -44,7 +44,10 @@ trip.days.forEach((day, i) => {
     const boxes = trip.days.map((_, i) => read(`${id}/day${i + 1}.json`).box);
     for (const c of read(`${id}/curios.json`)) {
       assert.ok(boxes.some(([s, w, n, e]) => c.lat > s && c.lat < n && c.lon > w && c.lon < e), `${c.name} fuera de los mapas`);
-      assert.ok(c.text.length > 40 && c.url.includes('wikipedia.org/wiki/'), c.name);
+      assert.ok(c.text.length > 40 && c.en.text.length > 30 && c.url.includes('wikipedia.org/wiki/'), c.name);
+    }
+    for (const s of trip.days.flatMap(d => d.stops)) {
+      assert.ok(s.en.story.length > 40, `${s.id} sin inglés`);
     }
   });
 }

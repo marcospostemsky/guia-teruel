@@ -14,7 +14,11 @@
      "lon": -1.10888,
      "radius": 40,
      "meta": "Paseo del Óvalo · 1921 · neomudéjar",
-     "story": "Si llegás en tren, esta es tu puerta de entrada. La Escalinata se construyó en 1921 en estilo neomudéjar para unir la estación con el centro de la ciudad, junto al viaducto. Fue parte del salto de la ciudad medieval a la moderna. Al subir, prestá atención a la obra dedicada a los Amantes de Teruel, la historia de amor que vas a encontrar por todos lados."
+     "story": "Si llegás en tren, esta es tu puerta de entrada. La Escalinata se construyó en 1921 en estilo neomudéjar para unir la estación con el centro de la ciudad, junto al viaducto. Fue parte del salto de la ciudad medieval a la moderna. Al subir, prestá atención a la obra dedicada a los Amantes de Teruel, la historia de amor que vas a encontrar por todos lados.",
+     "en": {
+      "name": "Óvalo Staircase",
+      "story": "If you arrive by train, this is your way in. The staircase was built in 1920 and 1921 in neo-Mudéjar style to connect the station with the city centre. On the way up, look for the relief of the Lovers of Teruel, a love story you will find everywhere."
+     }
     },
     {
      "id": "salvador",
@@ -24,7 +28,11 @@
      "lon": -1.10804,
      "radius": 35,
      "meta": "Primer cuarto del siglo XIV · se puede subir",
-     "story": "Esta es la torre mudéjar mejor conservada de Teruel y una de las pocas en las que se puede ver cómo son por dentro. Se cree que es del primer cuarto del siglo catorce e imita a la de San Martín, que vas a ver mañana. La calle pasa por debajo de ella, algo poco común. Servía de campanario, de torre de vigía y de puerta de la muralla. Adentro está el Centro de Interpretación del Mudéjar y se puede subir hasta las campanas."
+     "story": "Esta es la torre mudéjar mejor conservada de Teruel y una de las pocas en las que se puede ver cómo son por dentro. Se cree que es del primer cuarto del siglo catorce e imita a la de San Martín, que vas a ver mañana. La calle pasa por debajo de ella, algo poco común. Servía de campanario, de torre de vigía y de puerta de la muralla. Adentro está el Centro de Interpretación del Mudéjar y se puede subir hasta las campanas.",
+     "en": {
+      "name": "Tower of El Salvador",
+      "story": "This is the best preserved Mudéjar tower in Teruel and one of the few where you can see the inside. It is thought to date from the first quarter of the fourteenth century. The street runs right under it. It was a bell tower, a watchtower and a city gate, and you can climb up to the bells."
+     }
     },
     {
      "id": "torico",
@@ -34,7 +42,11 @@
      "lon": -1.10707,
      "radius": 30,
      "meta": "Plaza de Carlos Castel · fuente de 1855",
-     "story": "Estás en la plaza más famosa de Teruel. Su nombre oficial es Plaza de Carlos Castel, pero todos la llaman del Torico por la columna coronada con un toro pequeño, símbolo de la ciudad. La fuente actual se inauguró en 1855. Antes hubo aljibes que databan de 1375, reemplazados dos veces."
+     "story": "Estás en la plaza más famosa de Teruel. Su nombre oficial es Plaza de Carlos Castel, pero todos la llaman del Torico por la columna coronada con un toro pequeño, símbolo de la ciudad. La fuente actual se inauguró en 1855. Antes hubo aljibes que databan de 1375, reemplazados dos veces.",
+     "en": {
+      "name": "Torico Square",
+      "story": "This is the most famous square in Teruel. Its official name is Plaza de Carlos Castel, but everyone calls it Torico after the column topped by a small bull, the symbol of the city. The present fountain was opened in 1855."
+     }
     },
     {
      "id": "catedral",
@@ -44,7 +56,11 @@
      "lon": -1.10735,
      "radius": 45,
      "meta": "Desde 1171 · techumbre mudéjar del siglo XIV",
-     "story": "La obra empezó en 1171 en estilo románico. Su torre mudéjar se comenzó en 1257 y es una de las más antiguas de España: por abajo tiene un pasaje que se puede cruzar caminando. Adentro está la joya: una techumbre de madera del siglo catorce de unos 32 metros, pintada con oficiales, artesanos y seres fantásticos. La llaman la Capilla Sixtina del mudéjar. Un techo falso del siglo dieciocho la tapó y la protegió. Es catedral desde 1587."
+     "story": "La obra empezó en 1171 en estilo románico. Su torre mudéjar se comenzó en 1257 y es una de las más antiguas de España: por abajo tiene un pasaje que se puede cruzar caminando. Adentro está la joya: una techumbre de madera del siglo catorce de unos 32 metros, pintada con oficiales, artesanos y seres fantásticos. La llaman la Capilla Sixtina del mudéjar. Un techo falso del siglo dieciocho la tapó y la protegió. Es catedral desde 1587.",
+     "en": {
+      "name": "Cathedral of Santa María",
+      "story": "Work began in 1171 in Romanesque style. Its Mudéjar tower dates from 1257 and you can walk through a passage at its base. Inside is the jewel: a fourteenth century wooden ceiling painted with craftsmen and fantastic beings. It has been a cathedral since 1587."
+     }
     }
    ]
   },
@@ -61,7 +77,11 @@
      "lon": -1.10626,
      "radius": 35,
      "meta": "Torre del siglo XIII · iglesia del siglo XIV",
-     "story": "La torre de San Pedro es del siglo trece y la iglesia del catorce, con ladrillo y cerámica vidriada. Al lado está el Mausoleo de los Amantes, que cuenta la historia de Juan Martínez de Marcilla e Isabel de Segura, situada a principios del siglo trece. La visita recorre el amor en tiempos difíciles, la historia de los dos, su huella en las artes y el hallazgo de las momias."
+     "story": "La torre de San Pedro es del siglo trece y la iglesia del catorce, con ladrillo y cerámica vidriada. Al lado está el Mausoleo de los Amantes, que cuenta la historia de Juan Martínez de Marcilla e Isabel de Segura, situada a principios del siglo trece. La visita recorre el amor en tiempos difíciles, la historia de los dos, su huella en las artes y el hallazgo de las momias.",
+     "en": {
+      "name": "Saint Peter and the Lovers' Mausoleum",
+      "story": "The tower of Saint Peter is from the thirteenth century and the church from the fourteenth. Next to it is the Mausoleum of the Lovers, which tells the story of Juan Martínez de Marcilla and Isabel de Segura, set in the early thirteenth century."
+     }
     },
     {
      "id": "sanmartin",
@@ -71,7 +91,11 @@
      "lon": -1.10928,
      "radius": 35,
      "meta": "1315 a 1316 · torre puerta",
-     "story": "Se construyó entre 1315 y 1316 y es una torre puerta: la calle pasa por su arco apuntado. Sigue el esquema de los alminares almohades, con dos torres cuadradas, una dentro de la otra, y la escalera entre ambas. En 1550 hubo que rehacer su base porque la humedad la había comido. Es Patrimonio de la Humanidad desde 1986, junto con el resto del mudéjar de Teruel."
+     "story": "Se construyó entre 1315 y 1316 y es una torre puerta: la calle pasa por su arco apuntado. Sigue el esquema de los alminares almohades, con dos torres cuadradas, una dentro de la otra, y la escalera entre ambas. En 1550 hubo que rehacer su base porque la humedad la había comido. Es Patrimonio de la Humanidad desde 1986, junto con el resto del mudéjar de Teruel.",
+     "en": {
+      "name": "Tower of San Martín",
+      "story": "Built between 1315 and 1316, it is a gate tower: the street passes through its pointed arch. It has two square towers, one inside the other, with the stairs between them. Its base had to be rebuilt in 1550 because of damp. It has been World Heritage since 1986."
+     }
     },
     {
      "id": "arcos",
@@ -81,7 +105,11 @@
      "lon": -1.10626,
      "radius": 45,
      "meta": "1551 a 1554 · Quinto Pierres Bedel",
-     "story": "Cerramos con una obra de ingeniería del Renacimiento. Las obras para traer agua a la ciudad empezaron en 1537, pero se abandonaron por caras. En 1551 las retomó el francés Quinto Pierres Bedel, que diseñó estos arcos, terminados en 1554. Tiene un truco: es acueducto y viaducto a la vez, y por los pilares de su segundo nivel se puede pasar."
+     "story": "Cerramos con una obra de ingeniería del Renacimiento. Las obras para traer agua a la ciudad empezaron en 1537, pero se abandonaron por caras. En 1551 las retomó el francés Quinto Pierres Bedel, que diseñó estos arcos, terminados en 1554. Tiene un truco: es acueducto y viaducto a la vez, y por los pilares de su segundo nivel se puede pasar.",
+     "en": {
+      "name": "Los Arcos Aqueduct",
+      "story": "Works to bring water to the city began in 1537 but were abandoned as too expensive. In 1551 the French architect Quinto Pierres Bedel resumed them and designed these arches, finished in 1554. It is both an aqueduct and a viaduct."
+     }
     }
    ]
   }

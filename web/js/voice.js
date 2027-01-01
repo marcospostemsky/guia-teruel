@@ -1,13 +1,14 @@
 // Voz del sistema (Web Speech API). En iOS la primera frase tiene que salir de un toque.
 const synth = window.speechSynthesis;
 let voice = null;
+let lang = 'es';
 let unlocked = false;
 let pending = [];
 
 function pickVoice() {
-  const voices = synth.getVoices().filter(v => /^es/i.test(v.lang));
+  const voices = synth.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang));
   const score = v => (/premium|enhanced|mejorada/i.test(v.name + v.voiceURI) ? 4 : 0) +
-    (/es[-_]ES/i.test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
+    (/es[-_]ES|en[-_]GB/i.test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
   voice = voices.sort((a, b) => score(b) - score(a))[0] || null;
 }
 if (synth) {
@@ -32,7 +33,7 @@ export function say(text, { interrupt = false } = {}) {
   if (interrupt) stop();
   for (const part of text.match(/[^.!?]+[.!?]*/g) || [text]) {
     const u = new SpeechSynthesisUtterance(part.trim());
-    u.lang = voice?.lang || 'es-ES';
+    u.lang = voice?.lang || (lang === 'en' ? 'en-GB' : 'es-ES');
     if (voice) u.voice = voice;
     u.rate = 0.98;
     u.onend = u.onerror = () => { pending = pending.filter(x => x !== u); };
@@ -44,4 +45,17 @@ export function say(text, { interrupt = false } = {}) {
 export function stop() {
   pending = [];
   synth?.cancel();
+}
+
+export function setLang(code) {
+  lang = code;
+  if (synth) pickVoice();
+}
+
+/** Un giro no puede esperar: se dice ya y después se retoma lo que se estaba contando. */
+export function urgent(text) {
+  const rest = pending.map(u => u.text);
+  stop();
+  say(text);
+  for (const t of rest) say(t);
 }

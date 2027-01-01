@@ -1,5 +1,5 @@
 // Subí VERSION cada vez que cambie un archivo de la app.
-const VERSION = 'guia-app-v5';
+const VERSION = 'guia-app-v6';
 const MAPS = 'guia-mapas';
 const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'data/trips.json', 'data/amsterdam/trip.json', 'data/amsterdam/curios.json',
   'data/teruel/trip.json', 'data/teruel/curios.json',

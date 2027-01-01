@@ -16,7 +16,11 @@
      "lon": 4.8998,
      "radius": 60,
      "meta": "Pierre Cuypers · 1889",
-     "story": "Empezás en la estación más grande de Ámsterdam, por la que pasan unas 192.000 personas por día. La diseñó el arquitecto Pierre Cuypers, el mismo del Rijksmuseum, que vas a ver mañana, y abrió en 1889. Mirá la fachada, que mezcla el gótico con el renacimiento. Antes de arrancar, un consejo: las franjas para bicicletas no son vereda, y las bicis pasan rápido."
+     "story": "Empezás en la estación más grande de Ámsterdam, por la que pasan unas 192.000 personas por día. La diseñó el arquitecto Pierre Cuypers, el mismo del Rijksmuseum, que vas a ver mañana, y abrió en 1889. Mirá la fachada, que mezcla el gótico con el renacimiento. Antes de arrancar, un consejo: las franjas para bicicletas no son vereda, y las bicis pasan rápido.",
+     "en": {
+      "name": "Central Station",
+      "story": "You're starting at the busiest station in Amsterdam, used by about 192,000 people a day. It was designed by Pierre Cuypers, the architect of the Rijksmuseum, which you'll see tomorrow, and opened in 1889. Look at the façade, a mix of Gothic and Renaissance. Before you set off, a tip: bike lanes are not sidewalks, and bikes move fast."
+     }
     },
     {
      "id": "oudekerk",
@@ -26,7 +30,11 @@
      "lon": 4.89775,
      "radius": 45,
      "meta": "Consagrada en 1306 · el edificio más antiguo",
-     "story": "La Iglesia Vieja es la construcción más antigua de la ciudad. Empezó como una capilla de madera hacia 1213 y la iglesia de piedra se consagró en 1306. Nació católica y desde 1578 es protestante. Rembrandt venía seguido, y en ella bautizaron a sus hijos. Está en pleno Barrio Rojo: no saques fotos a las personas que trabajan en las vidrieras."
+     "story": "La Iglesia Vieja es la construcción más antigua de la ciudad. Empezó como una capilla de madera hacia 1213 y la iglesia de piedra se consagró en 1306. Nació católica y desde 1578 es protestante. Rembrandt venía seguido, y en ella bautizaron a sus hijos. Está en pleno Barrio Rojo: no saques fotos a las personas que trabajan en las vidrieras.",
+     "en": {
+      "name": "Oude Kerk",
+      "story": "The Old Church is the oldest building in the city. It began as a wooden chapel around 1213, and the stone church was consecrated in 1306. It was built Catholic and has been Protestant since 1578. Rembrandt was a frequent visitor and his children were christened here. This is the Red Light District: do not photograph the people working in the windows."
+     }
     },
     {
      "id": "dam",
@@ -36,7 +44,11 @@
      "lon": 4.8924,
      "radius": 60,
      "meta": "Terminado en 1656 como ayuntamiento",
-     "story": "Estás en el centro histórico. El gran edificio de piedra no nació como palacio: se construyó como ayuntamiento a mediados del siglo diecisiete, sobre 13.659 pilotes de madera, con Jacob van Campen como arquitecto principal. Recién pasó a ser palacio real en 1808, en tiempos de Napoleón. Al lado está la Nieuwe Kerk y enfrente el Monumento Nacional."
+     "story": "Estás en el centro histórico. El gran edificio de piedra no nació como palacio: se construyó como ayuntamiento a mediados del siglo diecisiete, sobre 13.659 pilotes de madera, con Jacob van Campen como arquitecto principal. Recién pasó a ser palacio real en 1808, en tiempos de Napoleón. Al lado está la Nieuwe Kerk y enfrente el Monumento Nacional.",
+     "en": {
+      "name": "Dam Square and Royal Palace",
+      "story": "This is the historic centre. The big stone building was not born as a palace: it was built as the city hall in the mid seventeenth century, on 13,659 wooden piles, with Jacob van Campen as main architect. It only became a royal palace in 1808, in Napoleon's time. Next to it is the New Church, and opposite, the National Monument."
+     }
     },
     {
      "id": "begijnhof",
@@ -46,7 +58,11 @@
      "lon": 4.8901,
      "radius": 45,
      "meta": "Patio medieval de las beguinas",
-     "story": "Este patio era la casa de las beguinas, mujeres que hacían voto de castidad pero podían irse cuando quisieran para casarse. Es el único patio interior de Ámsterdam fundado en la Edad Media. Está a nivel de la calle medieval, un metro más abajo que el resto del centro. Hay 47 casas, casi todas con fachadas de los siglos diecisiete y dieciocho. Vive gente: hablá bajo."
+     "story": "Este patio era la casa de las beguinas, mujeres que hacían voto de castidad pero podían irse cuando quisieran para casarse. Es el único patio interior de Ámsterdam fundado en la Edad Media. Está a nivel de la calle medieval, un metro más abajo que el resto del centro. Hay 47 casas, casi todas con fachadas de los siglos diecisiete y dieciocho. Vive gente: hablá bajo.",
+     "en": {
+      "name": "Begijnhof",
+      "story": "This courtyard was home to the beguines, women who took a vow of chastity but were free to leave and marry. It is the only inner court in Amsterdam founded in the Middle Ages, and it sits at medieval street level, a metre below the rest of the centre. It has 47 houses. People live here, so keep your voice down."
+     }
     },
     {
      "id": "bloemenmarkt",
@@ -56,7 +72,11 @@
      "lon": 4.89125,
      "radius": 45,
      "meta": "Mercado flotante · desde 1862",
-     "story": "El mercado de flores flotante funciona desde 1862 sobre el canal Singel. Hoy vende sobre todo bulbos y recuerdos con tulipanes. Ojo antes de comprar: un relevamiento de 2019 encontró que los bulbos vendidos acá rara vez o nunca florecían."
+     "story": "El mercado de flores flotante funciona desde 1862 sobre el canal Singel. Hoy vende sobre todo bulbos y recuerdos con tulipanes. Ojo antes de comprar: un relevamiento de 2019 encontró que los bulbos vendidos acá rara vez o nunca florecían.",
+     "en": {
+      "name": "Flower Market",
+      "story": "The floating flower market has been here on the Singel canal since 1862. Today it mostly sells bulbs and tulip souvenirs. Think before you buy: a 2019 survey found that bulbs bought here rarely or never flowered."
+     }
     }
    ]
   },
@@ -73,7 +93,11 @@
      "lon": 4.88405,
      "radius": 35,
      "meta": "Prinsengracht 263 · museo desde 1960",
-     "story": "En la parte de atrás de esta casa de 1635 se escondió Ana Frank con su familia y otras cuatro personas durante la ocupación nazi. Ana no sobrevivió a la guerra. Su diario se publicó en 1947 y el museo abrió en 1960. Para entrar, revisá antes la venta de entradas en la web oficial."
+     "story": "En la parte de atrás de esta casa de 1635 se escondió Ana Frank con su familia y otras cuatro personas durante la ocupación nazi. Ana no sobrevivió a la guerra. Su diario se publicó en 1947 y el museo abrió en 1960. Para entrar, revisá antes la venta de entradas en la web oficial.",
+     "en": {
+      "name": "Anne Frank House",
+      "story": "In the back of this house, built in 1635, Anne Frank hid with her family and four other people during the Nazi occupation. Anne did not survive the war. Her diary was published in 1947 and the museum opened in 1960. Check ticket sales on the official website before going."
+     }
     },
     {
      "id": "westerkerk",
@@ -83,7 +107,11 @@
      "lon": 4.88402,
      "radius": 35,
      "meta": "1620 a 1631 · Hendrick de Keyser",
-     "story": "La Iglesia del Oeste se construyó entre 1620 y 1631 con diseño de Hendrick de Keyser, y la terminó su hijo. Fue una de las primeras iglesias pensadas desde el principio como protestante. Su torre, de 87 metros, es la más alta de las iglesias de Ámsterdam. Acá enterraron a Rembrandt en 1669, pero no se sabe el lugar exacto."
+     "story": "La Iglesia del Oeste se construyó entre 1620 y 1631 con diseño de Hendrick de Keyser, y la terminó su hijo. Fue una de las primeras iglesias pensadas desde el principio como protestante. Su torre, de 87 metros, es la más alta de las iglesias de Ámsterdam. Acá enterraron a Rembrandt en 1669, pero no se sabe el lugar exacto.",
+     "en": {
+      "name": "Westerkerk",
+      "story": "The Western Church was built between 1620 and 1631 to a design by Hendrick de Keyser and finished by his son. It was one of the first churches designed as Protestant from the start. Its 87 metre tower is the tallest church tower in Amsterdam. Rembrandt was buried here in 1669, but the exact spot is unknown."
+     }
     },
     {
      "id": "leidseplein",
@@ -93,7 +121,11 @@
      "lon": 4.88234,
      "radius": 50,
      "meta": "La plaza de la noche",
-     "story": "Acá terminaba el camino que venía de Leiden, y la plaza servía para dejar los carruajes. Hoy es uno de los centros de la vida nocturna, con restaurantes en las calles de alrededor. El edificio que más se destaca es el teatro Stadsschouwburg."
+     "story": "Acá terminaba el camino que venía de Leiden, y la plaza servía para dejar los carruajes. Hoy es uno de los centros de la vida nocturna, con restaurantes en las calles de alrededor. El edificio que más se destaca es el teatro Stadsschouwburg.",
+     "en": {
+      "name": "Leidseplein",
+      "story": "This is where the road from Leiden ended, and the square was used to park horse carriages. Today it is one of the hubs of nightlife, with restaurants in the side streets. Its most striking building is the Stadsschouwburg theatre."
+     }
     },
     {
      "id": "rijksmuseum",
@@ -103,7 +135,11 @@
      "lon": 4.8852,
      "radius": 60,
      "meta": "Museo nacional · edificio de 1885",
-     "story": "El museo nacional de los Países Bajos se fundó en La Haya en 1798 y se mudó a Ámsterdam en 1808. Este edificio, de Pierre Cuypers, abrió en 1885 y se reinauguró en 2013 tras diez años de obras. Adentro hay obras de Rembrandt, Vermeer y Frans Hals, entre ellas La ronda de noche."
+     "story": "El museo nacional de los Países Bajos se fundó en La Haya en 1798 y se mudó a Ámsterdam en 1808. Este edificio, de Pierre Cuypers, abrió en 1885 y se reinauguró en 2013 tras diez años de obras. Adentro hay obras de Rembrandt, Vermeer y Frans Hals, entre ellas La ronda de noche.",
+     "en": {
+      "name": "Rijksmuseum",
+      "story": "The national museum of the Netherlands was founded in The Hague in 1798 and moved to Amsterdam in 1808. This building, by Pierre Cuypers, opened in 1885 and reopened in 2013 after ten years of works. Inside are works by Rembrandt, Vermeer and Frans Hals, including The Night Watch."
+     }
     },
     {
      "id": "vondelpark",
@@ -113,7 +149,11 @@
      "lon": 4.8806,
      "radius": 60,
      "meta": "Abierto en 1865 · 47 hectáreas",
-     "story": "Cerramos en el parque más conocido de la ciudad. Abrió en 1865 con el nombre de Parque Nuevo, diseñado por Jan David Zocher. Dos años después pusieron una estatua del poeta Joost van den Vondel y la gente empezó a llamarlo el parque de Vondel. Tiene 47 hectáreas: buen lugar para sentarse un rato."
+     "story": "Cerramos en el parque más conocido de la ciudad. Abrió en 1865 con el nombre de Parque Nuevo, diseñado por Jan David Zocher. Dos años después pusieron una estatua del poeta Joost van den Vondel y la gente empezó a llamarlo el parque de Vondel. Tiene 47 hectáreas: buen lugar para sentarse un rato.",
+     "en": {
+      "name": "Vondelpark",
+      "story": "We finish in the city's best known park. It opened in 1865 as the New Park, designed by Jan David Zocher. Two years later a statue of the poet Joost van den Vondel was placed here, and people started calling it Vondel's park. It covers 47 hectares: a good place to sit for a while."
+     }
     }
    ]
   }

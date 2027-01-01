@@ -4,125 +4,197 @@
   "lat": 52.3789,
   "lon": 4.9004,
   "text": "El techo de hierro fundido de los andenes cubre unos 40 metros de ancho. Uno de los andenes mide 695 metros, tanto que caben dos trenes.",
-  "url": "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station"
+  "url": "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station",
+  "en": {
+   "name": "A huge iron roof",
+   "text": "The cast iron roof over the platforms spans about 40 metres. One platform is 695 metres long, enough for two trains."
+  }
  },
  {
   "name": "La torre que no lloraba",
   "lat": 52.3764,
   "lon": 4.90229,
   "text": "Dicen que acá lloraban las mujeres al despedir a los marineros, pero el nombre viene de una palabra antigua para «ángulo agudo». Desde acá partió Henry Hudson rumbo a Norteamérica.",
-  "url": "https://en.wikipedia.org/wiki/Schreierstoren"
+  "url": "https://en.wikipedia.org/wiki/Schreierstoren",
+  "en": {
+   "name": "The tower that did not weep",
+   "text": "People say women wept here as sailors left, but the name comes from an old word for a sharp angle. Henry Hudson set sail from here to North America."
+  }
  },
  {
   "name": "El Waag y Rembrandt",
   "lat": 52.37274,
   "lon": 4.90035,
   "text": "Fue una puerta de la muralla y es el edificio no religioso más antiguo que queda. Para el gremio de cirujanos que se reunía acá, Rembrandt pintó «La lección de anatomía».",
-  "url": "https://en.wikipedia.org/wiki/Waag,_Amsterdam"
+  "url": "https://en.wikipedia.org/wiki/Waag,_Amsterdam",
+  "en": {
+   "name": "The Waag and Rembrandt",
+   "text": "It was a city gate and is the oldest non religious building left. Rembrandt painted The Anatomy Lesson for the surgeons' guild that met here."
+  }
  },
  {
   "name": "Un rayo de sol para Saskia",
   "lat": 52.37436,
   "lon": 4.8981,
   "text": "En la Oude Kerk está enterrada Saskia, la esposa de Rembrandt. Cada 9 de marzo a las 8:39 el sol ilumina su tumba un momento.",
-  "url": "https://en.wikipedia.org/wiki/Oude_Kerk,_Amsterdam"
+  "url": "https://en.wikipedia.org/wiki/Oude_Kerk,_Amsterdam",
+  "en": {
+   "name": "A ray of sun for Saskia",
+   "text": "Saskia, Rembrandt's wife, is buried in the Oude Kerk. Every 9 March at 8:39 the sun briefly lights her tomb."
+  }
  },
  {
   "name": "La casa de los armeros",
   "lat": 52.37126,
   "lon": 4.89951,
   "text": "El Trippenhuis se hizo entre 1660 y 1662 para dos comerciantes de armas, y la fachada está llena de referencias a su negocio. Detrás de esa fachada única hay dos casas.",
-  "url": "https://en.wikipedia.org/wiki/Trippenhuis"
+  "url": "https://en.wikipedia.org/wiki/Trippenhuis",
+  "en": {
+   "name": "The arms dealers' house",
+   "text": "The Trippenhuis was built between 1660 and 1662 for two arms traders, and the façade is full of references to weapons. Behind it there are two houses."
+  }
  },
  {
   "name": "Tierra en urnas",
   "lat": 52.37282,
   "lon": 4.89369,
   "text": "El Monumento Nacional recuerda a las víctimas de la guerra. Su antecesor provisorio tenía urnas con tierra de cementerios y lugares de fusilamiento de cada provincia. El 4 de mayo se hace acá el homenaje nacional.",
-  "url": "https://en.wikipedia.org/wiki/National_Monument_(Amsterdam)"
+  "url": "https://en.wikipedia.org/wiki/National_Monument_(Amsterdam)",
+  "en": {
+   "name": "Soil in urns",
+   "text": "The National Monument remembers war victims. The temporary one before it held urns with soil from cemeteries and execution grounds of every province."
+  }
  },
  {
   "name": "Donde se inviste a los reyes",
   "lat": 52.37392,
   "lon": 4.89169,
   "text": "La «iglesia nueva» es del siglo quince. Ya no tiene culto: se usa para exposiciones y para las ceremonias de investidura real, como la de Guillermo Alejandro en 2013.",
-  "url": "https://en.wikipedia.org/wiki/Nieuwe_Kerk,_Amsterdam"
+  "url": "https://en.wikipedia.org/wiki/Nieuwe_Kerk,_Amsterdam",
+  "en": {
+   "name": "Where monarchs are sworn in",
+   "text": "The New Church dates from the fifteenth century. It is no longer used for services but for exhibitions and royal investitures, like the one in 2013."
+  }
  },
  {
   "name": "La casa de madera",
   "lat": 52.36958,
   "lon": 4.88972,
   "text": "En el número 34 del Begijnhof está Het Houten Huys, una de las dos casas de madera que quedan en el centro de Ámsterdam.",
-  "url": "https://en.wikipedia.org/wiki/Begijnhof,_Amsterdam"
+  "url": "https://en.wikipedia.org/wiki/Begijnhof,_Amsterdam",
+  "en": {
+   "name": "The wooden house",
+   "text": "At number 34 of the Begijnhof stands Het Houten Huys, one of the two wooden houses left in the centre of Amsterdam."
+  }
  },
  {
   "name": "La torre de la moneda",
   "lat": 52.36705,
   "lon": 4.89321,
   "text": "Era parte de una puerta de la muralla. Se llama así porque en 1672, con el país invadido, se acuñaron monedas en la casa de guardia de al lado.",
-  "url": "https://en.wikipedia.org/wiki/Munttoren"
+  "url": "https://en.wikipedia.org/wiki/Munttoren",
+  "en": {
+   "name": "The mint tower",
+   "text": "It was part of a city gate. Its name comes from 1672, when coins were minted in the guard house next to it."
+  }
  },
  {
   "name": "Triángulos rosas",
   "lat": 52.37443,
   "lon": 4.88473,
   "text": "Tres triángulos de granito rosa recuerdan a las personas perseguidas por su orientación sexual. Inaugurado en 1987, fue el primer monumento del mundo a gays y lesbianas asesinados por el nazismo.",
-  "url": "https://en.wikipedia.org/wiki/Homomonument"
+  "url": "https://en.wikipedia.org/wiki/Homomonument",
+  "en": {
+   "name": "Pink triangles",
+   "text": "Three triangles of pink granite remember people persecuted for their sexual orientation. Opened in 1987, it was the first monument of its kind in the world."
+  }
  },
  {
   "name": "¿Por qué Jordaan?",
   "lat": 52.3747,
   "lon": 4.8815,
   "text": "La teoría más común es que viene de «jardin», jardín en francés: muchas calles y canales del barrio llevan nombres de árboles y flores. Rembrandt pasó acá sus últimos años.",
-  "url": "https://en.wikipedia.org/wiki/Jordaan"
+  "url": "https://en.wikipedia.org/wiki/Jordaan",
+  "en": {
+   "name": "Why Jordaan?",
+   "text": "The most common theory is that it comes from jardin, French for garden: many streets and canals are named after trees and flowers. Rembrandt spent his last years here."
+  }
  },
  {
   "name": "Más puentes que Venecia",
   "lat": 52.3693,
   "lon": 4.8842,
   "text": "Ámsterdam tiene más de 100 kilómetros de canales, unas 90 islas y 1.500 puentes. El anillo de canales del siglo diecisiete es Patrimonio de la Humanidad desde 2010.",
-  "url": "https://en.wikipedia.org/wiki/Canals_of_Amsterdam"
+  "url": "https://en.wikipedia.org/wiki/Canals_of_Amsterdam",
+  "en": {
+   "name": "More bridges than Venice",
+   "text": "Amsterdam has over 100 kilometres of canals, about 90 islands and 1,500 bridges. The seventeenth century canal ring is World Heritage."
+  }
  },
  {
   "name": "La corona azul",
   "lat": 52.37455,
   "lon": 4.88375,
   "text": "La torre de la Westerkerk mide 87 metros y la remata la corona imperial de Maximiliano I de Austria. En 2006 la volvieron a pintar de su azul original.",
-  "url": "https://en.wikipedia.org/wiki/Westerkerk"
+  "url": "https://en.wikipedia.org/wiki/Westerkerk",
+  "en": {
+   "name": "The blue crown",
+   "text": "The Westerkerk tower is topped by the imperial crown of Maximilian the First of Austria. In 2006 it was painted its original blue again."
+  }
  },
  {
   "name": "Una campana de 7.500 kilos",
   "lat": 52.3743,
   "lon": 4.8836,
   "text": "La campana que marca las horas en esta torre pesa 7.509 kilos y es la más grande de Ámsterdam. El carillón suena cada cuarto de hora.",
-  "url": "https://en.wikipedia.org/wiki/Westerkerk"
+  "url": "https://en.wikipedia.org/wiki/Westerkerk",
+  "en": {
+   "name": "A 7,500 kilo bell",
+   "text": "The bell that strikes the hour in this tower weighs 7,509 kilos and is the largest in Amsterdam. The carillon plays every quarter hour."
+  }
  },
  {
   "name": "La casa que casi se demuele",
   "lat": 52.3751,
   "lon": 4.88395,
   "text": "El edificio donde se escondió Ana Frank estuvo por ser demolido. En 1957 se creó la Fundación Ana Frank para protegerlo, y el museo abrió en 1960.",
-  "url": "https://en.wikipedia.org/wiki/Anne_Frank_House"
+  "url": "https://en.wikipedia.org/wiki/Anne_Frank_House",
+  "en": {
+   "name": "The house that was nearly demolished",
+   "text": "The building where Anne Frank hid was going to be torn down. The Anne Frank Foundation was set up in 1957 to protect it."
+  }
  },
  {
   "name": "El parque del poeta",
   "lat": 52.3606,
   "lon": 4.8782,
   "text": "La estatua de Joost van den Vondel, de 1867, es del escultor Louis Royer, sobre un pedestal de Pierre Cuypers. Por ella el parque cambió de nombre.",
-  "url": "https://en.wikipedia.org/wiki/Vondelpark"
+  "url": "https://en.wikipedia.org/wiki/Vondelpark",
+  "en": {
+   "name": "The poet's park",
+   "text": "The 1867 statue of Vondel is by Louis Royer, on a pedestal by Pierre Cuypers. The park took its name from it."
+  }
  },
  {
   "name": "Un millón de piezas",
   "lat": 52.35985,
   "lon": 4.88545,
   "text": "La colección del Rijksmuseum tiene alrededor de un millón de objetos, pero en las salas se exponen unos 8.000.",
-  "url": "https://en.wikipedia.org/wiki/Rijksmuseum"
+  "url": "https://en.wikipedia.org/wiki/Rijksmuseum",
+  "en": {
+   "name": "A million objects",
+   "text": "The Rijksmuseum collection holds about a million objects, but around 8,000 are on display."
+  }
  },
  {
   "name": "Un patio rodeado de agua",
   "lat": 52.3692,
   "lon": 4.88975,
   "text": "El Begijnhof estaba rodeado de agua por completo y se entraba por un solo puente, desde la Begijnensteeg. La entrada por la plaza Spui es del siglo diecinueve.",
-  "url": "https://en.wikipedia.org/wiki/Begijnhof,_Amsterdam"
+  "url": "https://en.wikipedia.org/wiki/Begijnhof,_Amsterdam",
+  "en": {
+   "name": "A courtyard ringed by water",
+   "text": "The Begijnhof was once completely surrounded by water, with a single bridge as its entrance. The entrance from Spui dates from the nineteenth century."
+  }
  }
 ]
